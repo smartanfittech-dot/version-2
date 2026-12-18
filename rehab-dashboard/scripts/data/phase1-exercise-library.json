@@ -1,0 +1,1421 @@
+{
+ "source": "Rehab_Exercise_Library_by_Injury.pdf (Smartan Rehab: 10 Evidence-Based Exercises per Condition, 13 Oct 2026)",
+ "conditions": [
+  {
+   "condition": "Low back pain",
+   "title": "Low back pain (non-specific, subacute and chronic)",
+   "region": "Lower back",
+   "prefix": "LBP",
+   "exercises": [
+    {
+     "id": "LBP-01",
+     "name": "Prone press-up",
+     "position": "lying",
+     "positionDetail": "Lying prone",
+     "category": "Mobility (lumbar extension)",
+     "cue": "Pelvis stays on the floor, let the low back sag as the chest rises. Progress from forearms to straight arms.",
+     "dose": "Hold about 30 s, 5 reps (WWL).",
+     "camera": "good, side view.",
+     "evidence": "Programme (WWL Level 2 and 3), backed by the JOSPT 2021 guideline."
+    },
+    {
+     "id": "LBP-02",
+     "name": "Supine knee rolls",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Mobility (lumbar rotation)",
+     "cue": "Shoulders stay flat, bent knees roll side to side.",
+     "dose": "30 reps at a moderate pace (WWL Level 1).",
+     "camera": "fair. Film from the feet end; a side view hides the movement.",
+     "evidence": "Programme (NHS inform, WWL)."
+    },
+    {
+     "id": "LBP-03",
+     "name": "Pelvic tilt",
+     "position": "lying",
+     "positionDetail": "Lying supine or seated",
+     "category": "Motor control",
+     "cue": "Flatten the low back, hold 2 s, tilt the other way. The movement comes from the pelvis only.",
+     "dose": "Hold 2 s (NHS inform). Seated version 30 reps (WWL).",
+     "camera": "poor to fair. The seated side view is best.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline."
+    },
+    {
+     "id": "LBP-04",
+     "name": "Single and double knee to chest",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Stretch",
+     "cue": "Hands over the knees, pull one knee and then both knees in, release slowly.",
+     "dose": "Hold a few seconds (NHS inform). 3 x 10 with a 5 s hold (AAOS).",
+     "camera": "good, side view.",
+     "evidence": "Programme (NHS inform, AAOS)."
+    },
+    {
+     "id": "LBP-05",
+     "name": "Cat-camel",
+     "position": "",
+     "positionDetail": "Quadruped",
+     "category": "Mobility",
+     "cue": "Round the spine up and tuck the chin, then let the chest drop and lift the head.",
+     "dose": "10 reps (WWL Level 2).",
+     "camera": "good, side view.",
+     "evidence": "Programme (NHS inform, WWL)."
+    },
+    {
+     "id": "LBP-06",
+     "name": "Bird dog",
+     "position": "",
+     "positionDetail": "Quadruped",
+     "category": "Motor control and strength",
+     "cue": "Brace, low back still, straighten the opposite arm and leg, eyes down.",
+     "dose": "4 to 6 reps each side, 4 sets (OCATS). 5 reps with a 15 s hold (AAOS).",
+     "camera": "good, side view. Check limb extension and that the pelvis does not sway.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline and Cochrane (Saragiotto 2016)."
+    },
+    {
+     "id": "LBP-07",
+     "name": "Glute bridge (double leg, progressing to single leg)",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Strength",
+     "cue": "Feet hip-width, squeeze the buttocks, lift, lower slowly.",
+     "dose": "10 reps with a 2 s hold (WWL). 4 x 10 (OCATS).",
+     "camera": "good, side view.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline."
+    },
+    {
+     "id": "LBP-08",
+     "name": "Front plank (knees, progressing to toes)",
+     "position": "lying",
+     "positionDetail": "Prone on forearms",
+     "category": "Endurance",
+     "cue": "Elbows under the shoulders, straight line through the body, no sagging pelvis.",
+     "dose": "30 s hold, 5 reps (WWL).",
+     "camera": "fair. It is a timed hold, but hip sag is measurable.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline."
+    },
+    {
+     "id": "LBP-09",
+     "name": "Sit to stand",
+     "position": "sitting",
+     "positionDetail": "Seated to standing",
+     "category": "Strength (functional)",
+     "cue": "Brace, hinge with the back straight, touch the chair, drive up through the heels.",
+     "dose": "3 x 10 (WWL). 4 sets of 6 to 10 (OCATS).",
+     "camera": "good, side view.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline."
+    },
+    {
+     "id": "LBP-10",
+     "name": "Hip hinge / Romanian deadlift with a broom, progressing to light weight",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength and motor control",
+     "cue": "Soft knees, push the hips back, back straight, drive the hips forward.",
+     "dose": "3 x 10 (WWL). 4 sets of 6 to 10 (OCATS).",
+     "camera": "good, side view. Hip angle versus lumbar angle shows hinge quality.",
+     "evidence": "Programme, backed by the JOSPT 2021 guideline."
+    }
+   ]
+  },
+  {
+   "condition": "Neck pain",
+   "title": "Neck pain (mechanical, including cervical strain)",
+   "region": "Neck",
+   "prefix": "NECK",
+   "exercises": [
+    {
+     "id": "NECK-01",
+     "name": "Chin tuck (deep neck flexors)",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Motor control",
+     "cue": "Glide the head straight back into a \"double chin\", eyes level, shoulders still.",
+     "dose": "Hold 2 s, 10 reps (OCATS). Hold 5 s, 5 reps, 2 sets (WWL).",
+     "camera": "poor. The movement is small and needs a strict side view.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline."
+    },
+    {
+     "id": "NECK-02",
+     "name": "Neck rotation",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Mobility",
+     "cue": "Look over the shoulder as far as comfortable, shoulders fixed.",
+     "dose": "Hold 2 s each side, build to 10 reps (NHS inform).",
+     "camera": "fair to good. Head turn from face landmarks, front view.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline."
+    },
+    {
+     "id": "NECK-03",
+     "name": "Side bend, ear to shoulder",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Mobility and stretch",
+     "cue": "Tilt the ear towards the shoulder without lifting the shoulder.",
+     "dose": "10 reps (OCATS).",
+     "camera": "good, front view.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline."
+    },
+    {
+     "id": "NECK-04",
+     "name": "Neck flexion and extension",
+     "position": "sitting",
+     "positionDetail": "Seated or standing",
+     "category": "Mobility",
+     "cue": "Chin to chest, then look up as far as comfortable.",
+     "dose": "10 reps each way (OCATS).",
+     "camera": "fair, side view.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline."
+    },
+    {
+     "id": "NECK-05",
+     "name": "Isometric neck strengthening",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength (isometric)",
+     "cue": "Hand on the forehead or temple, push into it, head does not move.",
+     "dose": "Push 10 s, 3 reps, 3 sets (OCATS). Hold 5 to 10 s to fatigue (CHFT).",
+     "camera": "poor. It is a timed hold only.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline (acute isometrics)."
+    },
+    {
+     "id": "NECK-06",
+     "name": "Shoulder external rotation, elbows at the sides",
+     "position": "sitting",
+     "positionDetail": "Seated or standing",
+     "category": "Strength and posture",
+     "cue": "Elbows at 90 degrees and tucked in, swing the forearms outward.",
+     "dose": "Build to about 10 reps (NHS inform).",
+     "camera": "good, front view.",
+     "evidence": "Programme, backed by the JOSPT 2017 guideline and Cochrane."
+    },
+    {
+     "id": "NECK-07",
+     "name": "Band row with chin tuck",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (middle and lower trapezius)",
+     "cue": "Chin tucked, row and squeeze the shoulder blades, hold 3 s.",
+     "dose": "3 x 10 (OCATS).",
+     "camera": "good.",
+     "evidence": "Programme, backed by Cochrane and the JOSPT 2017 guideline."
+    },
+    {
+     "id": "NECK-08",
+     "name": "Shoulder shrugs, progressing to light weights",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (upper trapezius)",
+     "cue": "Shrug up and slightly back, hold 2 s, lower slowly.",
+     "dose": "3 x 6 to 8 (OCATS). Progress from 15RM to 8-12RM (Zebis).",
+     "camera": "fair to good, front view.",
+     "evidence": "RCT (Zebis 2011) plus Programme."
+    },
+    {
+     "id": "NECK-09",
+     "name": "Lateral raise",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Chin tucked, raise the straight arm out to the side, lower slowly.",
+     "dose": "4 x 10 with 1 to 2 kg (OCATS). Progress from 15RM to 8-12RM (Zebis).",
+     "camera": "good, front view.",
+     "evidence": "RCT (Zebis 2011) plus Programme."
+    },
+    {
+     "id": "NECK-10",
+     "name": "Reverse fly / band T",
+     "position": "standing",
+     "positionDetail": "Standing, or bent over",
+     "category": "Strength (rear deltoid, rhomboids)",
+     "cue": "Arms out in a T, squeeze the shoulder blades, hold 2 s.",
+     "dose": "3 sets of 4 to 6 (OCATS). Progress from 15RM to 8-12RM (Zebis).",
+     "camera": "good.",
+     "evidence": "RCT (Zebis 2011) plus Programme."
+    }
+   ]
+  },
+  {
+   "condition": "Shoulder pain (rotator cuff / impingement)",
+   "title": "Shoulder pain: rotator cuff tendinopathy and subacromial pain",
+   "region": "Shoulder",
+   "prefix": "SHLD",
+   "exercises": [
+    {
+     "id": "SHLD-01",
+     "name": "Band external rotation, elbow at the side",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (infraspinatus, teres minor)",
+     "cue": "Elbow pinned at 90 degrees, rotate out, return slowly.",
+     "dose": "3 x 15 twice daily (Holmgren). 3 x 10 (NHS Fife). 3 x 8 (AAOS).",
+     "camera": "fair, front view.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "SHLD-02",
+     "name": "Side-lying external rotation with dumbbell",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength",
+     "cue": "Towel under the elbow, lift toward the ceiling, lower over 5 s.",
+     "dose": "2 to 3 x 10 (AAOS, NHS Fife).",
+     "camera": "good if filmed from the feet or head end.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "SHLD-03",
+     "name": "Isometric external rotation into a wall",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Activation",
+     "cue": "Elbow tucked in, push the back of the wrist into the wall, hold 5 s.",
+     "dose": "5 to 10 reps, building from once to 2 to 3 times a day (Notts NHS).",
+     "camera": "poor. Timed hold only.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "SHLD-04",
+     "name": "Scaption (arm raised in the scapular plane, thumb up)",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (supraspinatus)",
+     "cue": "Arm 30 degrees in front of the body, raise only as far as comfortable.",
+     "dose": "3 x 10, only if pain-free (NHS Fife).",
+     "camera": "good.",
+     "evidence": "Programme, with RCT support for the principle."
+    },
+    {
+     "id": "SHLD-05",
+     "name": "Band row",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (middle trapezius, rhomboids)",
+     "cue": "Elbows back close to the body, squeeze the shoulder blades, no shrug.",
+     "dose": "3 x 8 (AAOS). 3 x 10 (NHS Fife).",
+     "camera": "good, side view.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "SHLD-06",
+     "name": "Prone shoulder blade setting",
+     "position": "lying",
+     "positionDetail": "Lying prone",
+     "category": "Motor control (lower trapezius)",
+     "cue": "Draw the shoulder blades back and down, lift the hands, neck relaxed.",
+     "dose": "10 reps with a 10 s hold (AAOS).",
+     "camera": "fair.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "SHLD-07",
+     "name": "Supine serratus punch",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Strength (serratus anterior)",
+     "cue": "Arm straight up, push the hand toward the ceiling by lifting the shoulder blade.",
+     "dose": "3 x 10 with a small weight (NHS Fife).",
+     "camera": "poor to fair. A side view is needed.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "SHLD-08",
+     "name": "Wall push-up",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (closed chain)",
+     "cue": "Elbows tucked, body straight, lower toward the wall.",
+     "dose": "3 to 4 days a week (St George's).",
+     "camera": "good, side view.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "SHLD-09",
+     "name": "Wall slide with towel",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Mobility and control",
+     "cue": "Edges of the hands on a towel, press gently, slide up as far as comfortable.",
+     "dose": "Per comfort (St George's).",
+     "camera": "good.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "SHLD-10",
+     "name": "Cross-body posterior shoulder stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Hold the upper arm, not the elbow, and pull it across the chest.",
+     "dose": "30 to 60 s, 3 reps, twice daily (Holmgren).",
+     "camera": "fair. Timed hold.",
+     "evidence": "RCT plus Programme."
+    }
+   ]
+  },
+  {
+   "condition": "Frozen shoulder",
+   "title": "Frozen shoulder (adhesive capsulitis)",
+   "region": "Shoulder",
+   "prefix": "FRZ",
+   "exercises": [
+    {
+     "id": "FRZ-01",
+     "name": "Pendulum (Codman)",
+     "position": "standing",
+     "positionDetail": "Standing, leaning on a table",
+     "category": "Mobility",
+     "cue": "Let the arm hang loose and swing forward and back, side to side, then in circles.",
+     "dose": "5 to 10 each direction, 1 to 3 times a day (NHS Fife, QVH).",
+     "camera": "fair. Count swings from the wrist path.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "FRZ-02",
+     "name": "Supine assisted forward flexion",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Mobility",
+     "cue": "The good hand lifts the affected arm overhead to a gentle stretch, back stays flat.",
+     "dose": "5 to 10 reps (NHS Fife). Hold 15 s (AAOS).",
+     "camera": "good, side view.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "FRZ-03",
+     "name": "Stick-assisted external rotation",
+     "position": "sitting",
+     "positionDetail": "Seated or standing",
+     "category": "Stretch",
+     "cue": "Elbow stays at the side, the good arm pushes the stick outward.",
+     "dose": "10 reps, 5 to 10 s hold, 3 to 5 times a day (trial cited in the guideline).",
+     "camera": "fair, front view.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "FRZ-04",
+     "name": "Doorway external rotation stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Hand fixed on the door frame, turn the body away.",
+     "dose": "Hold 30 s (AAOS).",
+     "camera": "fair. Timed hold.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "FRZ-05",
+     "name": "Cross-body stretch",
+     "position": "standing",
+     "positionDetail": "Standing or seated",
+     "category": "Stretch",
+     "cue": "Pull the arm across the chest below the chin, pain-free only.",
+     "dose": "Hold 30 s (AAOS).",
+     "camera": "fair. Timed hold.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "FRZ-06",
+     "name": "Towel hand-behind-back stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch (internal rotation)",
+     "cue": "The good arm pulls the towel up, the affected hand rides up the back.",
+     "dose": "Hold 20 s, 3 reps (QVH).",
+     "camera": "poor to fair. The hand is hidden from a front view.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "FRZ-07",
+     "name": "Table slide",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Mobility",
+     "cue": "Hands on a towel, slide it forward and let the trunk lean.",
+     "dose": "10 reps twice a day (CHFT).",
+     "camera": "fair to good, side view.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "FRZ-08",
+     "name": "Wall climb / wall slide",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Mobility",
+     "cue": "Slide the hands up the wall to a gentle stretch.",
+     "dose": "10 reps twice a day (CHFT).",
+     "camera": "good, side view.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "FRZ-09",
+     "name": "Stick-assisted abduction",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "The good arm pushes the affected arm out and up.",
+     "dose": "5 s hold, 10 reps, twice a day (CHFT).",
+     "camera": "good, front view.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "FRZ-10",
+     "name": "Supine butterfly (hands behind the head)",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Stretch",
+     "cue": "Elbows point to the ceiling, then let them fall outward.",
+     "dose": "5 to 10 reps (NHS Fife, QVH).",
+     "camera": "fair to good, from above or the head end.",
+     "evidence": "Programme."
+    }
+   ]
+  },
+  {
+   "condition": "Tennis elbow",
+   "title": "Tennis elbow (lateral epicondylalgia)",
+   "region": "Elbow & forearm",
+   "prefix": "ELB",
+   "exercises": [
+    {
+     "id": "ELB-01",
+     "name": "Isometric wrist extension",
+     "position": "sitting",
+     "positionDetail": "Seated, forearm on a table",
+     "category": "Isometric",
+     "cue": "The other hand presses on the back of the hand while the wrist stays still. Use about half effort.",
+     "dose": "60 s hold, 5 reps (St George's). 30 to 60 s, 3 reps (CHFT).",
+     "camera": "poor.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "ELB-02",
+     "name": "Eccentric wrist extension with dumbbell",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength",
+     "cue": "Help the wrist up with the other hand, then lower it slowly on its own.",
+     "dose": "3 x 15 (guideline). 3 x 12 (KCH).",
+     "camera": "poor to fair.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "ELB-03",
+     "name": "Flexbar \"Tyler twist\"",
+     "position": "standing",
+     "positionDetail": "Standing or seated",
+     "category": "Eccentric",
+     "cue": "Twist with the good hand, then let the affected wrist untwist slowly over 4 s.",
+     "dose": "3 x 15 daily (Tyler/Page protocol).",
+     "camera": "poor.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "ELB-04",
+     "name": "Band wrist extension",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Band around both hands, bend the wrists back into it, then bring the arms forward.",
+     "dose": "Until ache or fatigue (CHFT).",
+     "camera": "fair.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "ELB-05",
+     "name": "Wrist extensor stretch",
+     "position": "standing",
+     "positionDetail": "Standing, elbow straight",
+     "category": "Stretch",
+     "cue": "Drop the wrist and press gently on the back of the hand.",
+     "dose": "30 s, 3 reps daily (St George's).",
+     "camera": "poor.",
+     "evidence": "Programme. Only use it alongside strengthening."
+    },
+    {
+     "id": "ELB-06",
+     "name": "Supination and pronation with a hammer",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength",
+     "cue": "Turn the palm up then down, elbow and shoulder still.",
+     "dose": "3 x 10 to 15 (St George's).",
+     "camera": "poor.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ELB-07",
+     "name": "Radial deviation",
+     "position": "sitting",
+     "positionDetail": "Seated, forearm on a table",
+     "category": "Strength",
+     "cue": "Thumb side lifts and comes toward you, forearm stays down.",
+     "dose": "3 x 12, unloaded then with a small weight (KCH).",
+     "camera": "poor.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ELB-08",
+     "name": "Band finger extension (middle finger)",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Activation",
+     "cue": "Band around the thumb and middle finger, lift only the middle finger.",
+     "dose": "3 x 8 to 12 (KCH).",
+     "camera": "poor. Needs hand landmarks.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ELB-09",
+     "name": "Active wrist flexion-extension, progressing to loaded",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Mobility then strength",
+     "cue": "Knuckles up, \"knock\" down, then lift fully up past neutral.",
+     "dose": "3 x 12 (KCH).",
+     "camera": "poor to fair.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "ELB-10",
+     "name": "Shoulder and shoulder blade strengthening (add-on)",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Use the band row and external rotation from section 3, only when a clinician finds shoulder weakness.",
+     "dose": "Per clinician.",
+     "camera": "good.",
+     "evidence": "Guideline, but only expert-opinion grade with mixed trial results."
+    }
+   ]
+  },
+  {
+   "condition": "Hip osteoarthritis",
+   "title": "Hip osteoarthritis",
+   "region": "Hip",
+   "prefix": "HIPOA",
+   "exercises": [
+    {
+     "id": "HIPOA-01",
+     "name": "Sit to stand, arms crossed",
+     "position": "sitting",
+     "positionDetail": "Seated to standing",
+     "category": "Strength (functional)",
+     "cue": "Lean forward, stand without using your hands, sit back down slowly.",
+     "dose": "3 x 10 (Bennell). 8 to 12 reps, 3 times a day (KCH).",
+     "camera": "good, side view.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-02",
+     "name": "Mini squat / squat to chair touch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Back straight, no deeper than 45 degrees, bottom just touches the chair.",
+     "dose": "3 x 10 (Bennell). 10 reps (ROH).",
+     "camera": "good. The 45 degree limit can be enforced.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-03",
+     "name": "Bridge",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Strength",
+     "cue": "Squeeze the buttocks, lift without arching the back.",
+     "dose": "5 s hold, 8 to 12 reps (KCH). 3 x 10 (Bennell).",
+     "camera": "good, side view.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-04",
+     "name": "Standing hip abduction",
+     "position": "standing",
+     "positionDetail": "Standing, holding a chair",
+     "category": "Strength (gluteus medius)",
+     "cue": "Lift the straight leg to the side without leaning the trunk.",
+     "dose": "3 x 10 (Bennell).",
+     "camera": "good, front view.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-05",
+     "name": "Side-lying hip abduction",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength",
+     "cue": "Top leg straight and in line with the body, heel leads the lift.",
+     "dose": "3 x 10 (Bennell).",
+     "camera": "good.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-06",
+     "name": "Clam",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength",
+     "cue": "Feet together, lift the top knee, pelvis does not roll back.",
+     "dose": "3 x 10 (Bennell).",
+     "camera": "fair.",
+     "evidence": "RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-07",
+     "name": "Standing hip extension",
+     "position": "standing",
+     "positionDetail": "Standing, holding a chair",
+     "category": "Strength (gluteus maximus)",
+     "cue": "Take the leg back without leaning forward.",
+     "dose": "Build to 2 x 8, at most 2 x 15 (NHS inform).",
+     "camera": "good, side view.",
+     "evidence": "Programme, backed by NICE NG226."
+    },
+    {
+     "id": "HIPOA-08",
+     "name": "Heel slides",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Mobility",
+     "cue": "Slide the heel toward the bottom, hold 2 s.",
+     "dose": "12 reps, 3 times a day (KCH).",
+     "camera": "good.",
+     "evidence": "Programme. This movement is already in the app's catalogue."
+    },
+    {
+     "id": "HIPOA-09",
+     "name": "Single-leg balance: supported, then unsupported, then eyes closed",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Balance",
+     "cue": "Stand on the affected leg, pelvis level.",
+     "dose": "Up to 30 s per level (KCH).",
+     "camera": "good. Hold timer and pelvic drop.",
+     "evidence": "Guideline (ACR) plus RCT plus Programme."
+    },
+    {
+     "id": "HIPOA-10",
+     "name": "Standing hip flexion (knee lift)",
+     "position": "standing",
+     "positionDetail": "Standing, holding a chair",
+     "category": "Strength and mobility",
+     "cue": "Lift the knee as far as comfortable, stay upright.",
+     "dose": "10 reps (ROH).",
+     "camera": "good, side view.",
+     "evidence": "Programme."
+    }
+   ]
+  },
+  {
+   "condition": "Knee osteoarthritis",
+   "title": "Knee osteoarthritis",
+   "region": "Knee",
+   "prefix": "KNEEOA",
+   "exercises": [
+    {
+     "id": "KNEEOA-01",
+     "name": "Sit to stand",
+     "position": "sitting",
+     "positionDetail": "Seated to standing",
+     "category": "Strength (functional)",
+     "cue": "Arms crossed, lean forward, stand without using your hands, lower slowly.",
+     "dose": "10 reps (Royal Devon, ROH). 8 to 12 reps, 3 times a day (KCH).",
+     "camera": "good, side view.",
+     "evidence": "Programme, backed by ACR."
+    },
+    {
+     "id": "KNEEOA-02",
+     "name": "Supported mini squat",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Hold a chair, back straight, no deeper than 45 degrees.",
+     "dose": "10 reps (ROH).",
+     "camera": "good.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-03",
+     "name": "Step-up",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength (functional)",
+     "cue": "20 to 40 cm step, push through the whole foot, lower slowly.",
+     "dose": "10 reps on each leg (Royal Devon, ROH).",
+     "camera": "good.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-04",
+     "name": "Forward step-down",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Eccentric strength and control",
+     "cue": "Hips level, knee over the ankle, not drifting inward.",
+     "dose": "8 to 12 reps, 3 times a day (KCH).",
+     "camera": "good, front view (shows knee collapse).",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-05",
+     "name": "Seated knee extension",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength (quadriceps)",
+     "cue": "Toes up, straighten fully, hold, lower slowly.",
+     "dose": "5 to 10 s hold, 10 reps (Royal Devon).",
+     "camera": "good, side view.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-06",
+     "name": "Heel raise",
+     "position": "standing",
+     "positionDetail": "Standing, holding a chair",
+     "category": "Strength (calf)",
+     "cue": "Rise onto the toes, lower slowly. Progress to the affected leg only.",
+     "dose": "10 reps (ROH).",
+     "camera": "fair.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-07",
+     "name": "Clam",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength (hip abductors)",
+     "cue": "Pelvis does not roll back.",
+     "dose": "10 reps (ROH).",
+     "camera": "fair.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-08",
+     "name": "Single-leg balance",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Balance",
+     "cue": "Hold the chair, then let go, then close the eyes.",
+     "dose": "Up to 30 s per level (KCH).",
+     "camera": "good.",
+     "evidence": "Guideline (ACR) plus Programme."
+    },
+    {
+     "id": "KNEEOA-09",
+     "name": "Standing hamstring stretch, heel on a step",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Lean forward from the hips with a straight back.",
+     "dose": "Hold 20 to 30 s, 5 reps (ROH).",
+     "camera": "fair. Timed hold.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "KNEEOA-10",
+     "name": "Standing calf stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Back leg straight, heel down, lean forward.",
+     "dose": "Hold 30 s, 5 reps (ROH).",
+     "camera": "fair. Timed hold.",
+     "evidence": "Programme. Also verified as knee osteoarthritis exercises, already in the app's post-op catalogue: quad set, straight leg raise, heel slides."
+    }
+   ]
+  },
+  {
+   "condition": "Kneecap pain (patellofemoral)",
+   "title": "Kneecap pain (patellofemoral pain)",
+   "region": "Knee",
+   "prefix": "PFP",
+   "exercises": [
+    {
+     "id": "PFP-01",
+     "name": "Side-lying hip abduction",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength",
+     "cue": "Top leg up and slightly back, pelvis stacked.",
+     "dose": "3 x 10, adding weight as it gets easier (NATA).",
+     "camera": "good.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "PFP-02",
+     "name": "Clam",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Strength",
+     "cue": "Feet together, open the knee, no pelvic roll.",
+     "dose": "3 x 10 building to 3 x 20 (NATA). 10 to 15 reps, 3 to 4 times a day (Sherwood).",
+     "camera": "fair.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "PFP-03",
+     "name": "Standing band hip abduction",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "No trunk lean.",
+     "dose": "3 x 10 at 10RM (NATA).",
+     "camera": "good, front view.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "PFP-04",
+     "name": "Lateral band walk",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength and control",
+     "cue": "Knees slightly bent and pointing forward.",
+     "dose": "3 x 1 min (NATA).",
+     "camera": "fair. Needs 2 to 3 m of space in frame.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "PFP-05",
+     "name": "Bridge",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Strength",
+     "cue": "Shoulders, hips and knees in a line.",
+     "dose": "10 to 15 reps, 3 to 4 times a day (Sherwood).",
+     "camera": "good.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "PFP-06",
+     "name": "Seated knee extension, 90 to 45 degrees",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength",
+     "cue": "Work only in the 90 to 45 degree range.",
+     "dose": "3 x 10 (NATA).",
+     "camera": "good. The app can enforce the angle range.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "PFP-07",
+     "name": "Mini squat, 0 to 30/45 degrees",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Knees in line with the toes, pelvis level.",
+     "dose": "3 x 20 to 25 (NATA). 10 to 15 reps (Sherwood).",
+     "camera": "good.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "PFP-08",
+     "name": "Wall squat hold",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Isometric strength",
+     "cue": "Back on the wall, about 45 degrees of knee bend, deeper as pain allows.",
+     "dose": "3 holds, building from 30 to 60 s (NATA).",
+     "camera": "good. Knee angle plus hold timer.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "PFP-09",
+     "name": "Lateral step-down",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Control",
+     "cue": "Hips level, knee over the ankle, not drifting inward.",
+     "dose": "2 x 15 (NATA). 8 to 12 reps, 3 times a day (KCH).",
+     "camera": "good, front view.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "PFP-10",
+     "name": "Side plank",
+     "position": "lying",
+     "positionDetail": "Side-lying, on the forearm",
+     "category": "Trunk control",
+     "cue": "Straight line through the body, no sagging hips.",
+     "dose": "2 x 15 with 10 s holds (NATA).",
+     "camera": "good.",
+     "evidence": "Guideline."
+    }
+   ]
+  },
+  {
+   "condition": "Hamstring strain",
+   "title": "Hamstring strain",
+   "region": "Hamstring",
+   "prefix": "HAM",
+   "exercises": [
+    {
+     "id": "HAM-01",
+     "name": "Bent-knee bridge hold",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Activation",
+     "cue": "Lift the hips and hold, pelvis level.",
+     "dose": "10 x 5 s holds in phase 1 (Heiderscheit, Silder).",
+     "camera": "good, side view.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-02",
+     "name": "Single-leg chair bridge",
+     "position": "lying",
+     "positionDetail": "Lying supine, heel on a chair",
+     "category": "Strength",
+     "cue": "Raise and lower the hips, slow at first, then faster.",
+     "dose": "3 x 15 in phase 3.",
+     "camera": "good.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-03",
+     "name": "Front plank",
+     "position": "lying",
+     "positionDetail": "Prone on forearms",
+     "category": "Trunk stability",
+     "cue": "Straight line, no sagging.",
+     "dose": "5 x 10 s.",
+     "camera": "good.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-04",
+     "name": "Side plank",
+     "position": "lying",
+     "positionDetail": "Side-lying",
+     "category": "Trunk stability",
+     "cue": "Hips in line with the shoulders and feet.",
+     "dose": "5 x 10 s each side.",
+     "camera": "good.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-05",
+     "name": "Single-leg balance with trunk lean",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Balance",
+     "cue": "Phase 1 is eyes open, then eyes closed. Phase 2 adds a forward lean with the other leg reaching back.",
+     "dose": "4 x 20 s per leg (phase 1). 5 x 10 s per leg (phase 2).",
+     "camera": "good.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-06",
+     "name": "Single-leg windmill touch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Control under lengthening",
+     "cue": "On one leg, hinge and reach the opposite hand to the stance foot.",
+     "dose": "4 x 8 per side, adding light dumbbells in phase 3.",
+     "camera": "good.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-07",
+     "name": "The Extender (Askling)",
+     "position": "lying",
+     "positionDetail": "Lying supine",
+     "category": "Lengthening",
+     "cue": "Hold the thigh at 90 degrees of hip bend and slowly straighten the knee to just before pain.",
+     "dose": "3 x 12, twice daily.",
+     "camera": "good, side view.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-08",
+     "name": "The Diver (Askling)",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Lengthening",
+     "cue": "On the injured leg with the knee at 10 to 20 degrees, hinge and reach forward while the other leg goes back. Pelvis level, very slow.",
+     "dose": "3 x 6, every other day.",
+     "camera": "good, side view.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-09",
+     "name": "The Glider (Askling)",
+     "position": "standing",
+     "positionDetail": "Standing, holding a support",
+     "category": "Eccentric",
+     "cue": "Weight on the injured heel, slide the other foot back on a sock, return using the arms.",
+     "dose": "3 x 4, every third day.",
+     "camera": "fair.",
+     "evidence": "RCT."
+    },
+    {
+     "id": "HAM-10",
+     "name": "Nordic hamstring curl (late rehab only)",
+     "position": "sitting",
+     "positionDetail": "Kneeling",
+     "category": "Eccentric",
+     "cue": "Ankles held, lower the trunk forward as slowly as possible with the hips straight.",
+     "dose": "2 x 5 to 8, building to 3 x 9 to 12, 3 times a week, after 2 pain-free sessions (Silder).",
+     "camera": "good, side view.",
+     "evidence": "RCT. A meta-analysis found it halves hamstring injuries when used for prevention (van Dyk 2019)."
+    }
+   ]
+  },
+  {
+   "condition": "Ankle sprain",
+   "title": "Ankle sprain (lateral), including preventing repeat sprains",
+   "region": "Ankle",
+   "prefix": "ANK",
+   "exercises": [
+    {
+     "id": "ANK-01",
+     "name": "Ankle pumps",
+     "position": "sitting",
+     "positionDetail": "Seated or lying",
+     "category": "Mobility",
+     "cue": "Foot up and hold, then point down and hold.",
+     "dose": "3 x 10, as often as possible (NHS Lothian). 10 reps, 3 to 4 times a day (KCH).",
+     "camera": "fair.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "ANK-02",
+     "name": "Ankle alphabet or circles",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Mobility",
+     "cue": "Trace letters with the big toe, moving only at the ankle.",
+     "dose": "1 to 3 times a day (NHS Lothian).",
+     "camera": "poor.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "ANK-03",
+     "name": "Knee-to-wall lunge",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Mobility (weight-bearing ankle bend)",
+     "cue": "Heel down, drive the knee over the second toe toward the wall. Move the foot back 2 cm as you improve.",
+     "dose": "Per clinician.",
+     "camera": "good, side view.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "ANK-04",
+     "name": "Calf stretch, straight knee then bent knee",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Back heel stays down.",
+     "dose": "Hold 15 to 30 s, 2 to 4 times a day (NHS Lothian).",
+     "camera": "good.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "ANK-05",
+     "name": "Double-leg heel raise",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Rise as high as possible, lower with control.",
+     "dose": "12 reps, 3 times a day (KCH). Start 2 to 4 weeks after the injury (St George's).",
+     "camera": "good, side view.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ANK-06",
+     "name": "Single-leg heel raise, floor then step",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Injured leg only, lower slowly.",
+     "dose": "12 reps, 3 times a day (KCH).",
+     "camera": "good.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ANK-07",
+     "name": "Band eversion",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength (peroneals)",
+     "cue": "Heel still, turn the foot out against the band.",
+     "dose": "3 x 8, twice daily (NHS Lothian).",
+     "camera": "poor.",
+     "evidence": "Programme."
+    },
+    {
+     "id": "ANK-08",
+     "name": "Single-leg balance, eyes open then eyes closed",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Balance",
+     "cue": "Trunk upright. Hold a support first, then let go.",
+     "dose": "Up to 30 s per level, 3 to 4 times a day (KCH).",
+     "camera": "good.",
+     "evidence": "Guideline (grade A)."
+    },
+    {
+     "id": "ANK-09",
+     "name": "Single-leg balance on a cushion or wobble board",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Balance",
+     "cue": "Good leg first, then the injured leg, then eyes closed.",
+     "dose": "Up to 30 s (KCH). An 8-week home balance board programme reduced repeat sprains (Hupperets RCT).",
+     "camera": "good.",
+     "evidence": "Guideline plus RCT."
+    },
+    {
+     "id": "ANK-10",
+     "name": "Single-leg hop progression",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Plyometric",
+     "cue": "Order: on the spot, then forward and back, then side to side over a line. land softly on a bent knee and hold the landing for 2 s.",
+     "dose": "3 x 8 line hops (NHS Lothian).",
+     "camera": "good.",
+     "evidence": "Programme, backed by the guideline."
+    }
+   ]
+  },
+  {
+   "condition": "Achilles tendinopathy",
+   "title": "Achilles tendinopathy",
+   "region": "Ankle & calf",
+   "prefix": "ACH",
+   "exercises": [
+    {
+     "id": "ACH-01",
+     "name": "Standing isometric heel raise hold",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Isometric",
+     "cue": "Heels lifted 1 to 2 inches, knees slightly bent, hold still.",
+     "dose": "30 to 45 s, 4 to 5 reps, 1 to 2 times a day (Leicestershire).",
+     "camera": "good.",
+     "evidence": "Guideline plus Programme. Safe for both types."
+    },
+    {
+     "id": "ACH-02",
+     "name": "Seated isometric heel raise",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Isometric (soleus)",
+     "cue": "Feet flat, lift the heels and hold.",
+     "dose": "30 to 45 s, 4 to 5 reps (Leicestershire).",
+     "camera": "fair.",
+     "evidence": "Programme. Safe for both types."
+    },
+    {
+     "id": "ACH-03",
+     "name": "Double-leg heel raise on the floor, slow tempo",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "3 s up, 2 s hold, 3 s down.",
+     "dose": "3 x 12, every other day (Newcastle). 3 x 15 daily (Silbernagel protocol).",
+     "camera": "good. Tempo is checkable.",
+     "evidence": "Guideline plus RCT. Safe for both types."
+    },
+    {
+     "id": "ACH-04",
+     "name": "Double-leg heel raise on a step, heels just below step level",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Rise, then slowly drop just below the step.",
+     "dose": "3 x 10 to 15 daily (Leicestershire).",
+     "camera": "good.",
+     "evidence": "Guideline plus Programme. Midportion only."
+    },
+    {
+     "id": "ACH-05",
+     "name": "Single-leg heel raise on the floor, straight knee and bent knee",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Painful leg only, lower slowly.",
+     "dose": "3 x 10 to 15 daily (Leicestershire).",
+     "camera": "good.",
+     "evidence": "Programme. The preferred progression for insertional tendinopathy."
+    },
+    {
+     "id": "ACH-06",
+     "name": "Single-leg heel raise on a step",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "3 s up, 2 s hold, 3 s down. Stay on the flat if dropping below the step hurts.",
+     "dose": "3 x 12, every other day (Newcastle).",
+     "camera": "good.",
+     "evidence": "Guideline plus RCT."
+    },
+    {
+     "id": "ACH-07",
+     "name": "Alfredson eccentric heel drop, straight knee",
+     "position": "standing",
+     "positionDetail": "Standing on a step",
+     "category": "Eccentric",
+     "cue": "Rise on both legs, lower on the painful leg below the step, return using the good leg.",
+     "dose": "3 x 15 twice daily for 12 weeks, adding a 5 kg backpack once pain-free (Alfredson protocol).",
+     "camera": "good. Lowering speed can be timed.",
+     "evidence": "Guideline plus RCT. Midportion only."
+    },
+    {
+     "id": "ACH-08",
+     "name": "Alfredson eccentric heel drop, bent knee",
+     "position": "standing",
+     "positionDetail": "Standing on a step",
+     "category": "Eccentric (soleus)",
+     "cue": "As number 7, with the knee bent throughout.",
+     "dose": "3 x 15 twice daily.",
+     "camera": "good.",
+     "evidence": "Guideline plus RCT. Midportion only."
+    },
+    {
+     "id": "ACH-09",
+     "name": "Fast rebounding heel raises",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Plyometric (return to running)",
+     "cue": "Quick, springy raises, only once slow heavy loading is easy.",
+     "dose": "Per clinician.",
+     "camera": "good.",
+     "evidence": "RCT (last phase of Silbernagel). – Pain rule: up to 5/10 during exercise is fine if it settles within 24 h."
+    },
+    {
+     "id": "ACH-10",
+     "name": "Calf stretch, straight knee and bent knee",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Back heel down.",
+     "dose": "Per clinician.",
+     "camera": "good.",
+     "evidence": "Guideline, weak grade C. Use only if ankle bending is limited. Avoid it or keep it gentle for insertional tendinopathy."
+    }
+   ]
+  },
+  {
+   "condition": "Plantar heel pain",
+   "title": "Plantar heel pain (plantar fasciitis)",
+   "region": "Foot",
+   "prefix": "HEEL",
+   "exercises": [
+    {
+     "id": "HEEL-01",
+     "name": "Seated plantar fascia stretch (DiGiovanni)",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Stretch",
+     "cue": "Foot across the other knee, pull the toes back until the arch is tight.",
+     "dose": "Holds of 10 to 30 s in trials.",
+     "camera": "poor.",
+     "evidence": "Guideline (grade A) plus RCT."
+    },
+    {
+     "id": "HEEL-02",
+     "name": "Standing toe-to-wall stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Toes up the wall, heel down, push the knee toward the wall.",
+     "dose": "Hold 15 s x 4, twice daily (St George's).",
+     "camera": "fair.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "HEEL-03",
+     "name": "Towel calf and arch stretch, long sitting",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Stretch",
+     "cue": "Towel around the ball of the foot, knee straight, pull the toes toward you.",
+     "dose": "Hold 15 s x 4, twice daily (St George's).",
+     "camera": "fair to poor.",
+     "evidence": "Guideline plus Programme."
+    },
+    {
+     "id": "HEEL-04",
+     "name": "Standing gastrocnemius stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Back knee straight, heel down.",
+     "dose": "Hold 30 s (AAOS).",
+     "camera": "good.",
+     "evidence": "Guideline (grade A)."
+    },
+    {
+     "id": "HEEL-05",
+     "name": "Standing soleus stretch",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Both knees bent, back heel down.",
+     "dose": "Hold 30 s (AAOS).",
+     "camera": "good.",
+     "evidence": "Guideline (grade A)."
+    },
+    {
+     "id": "HEEL-06",
+     "name": "Rathleff high-load heel raise, towel under the toes",
+     "position": "standing",
+     "positionDetail": "Standing on a step",
+     "category": "Strength",
+     "cue": "Rise as high as possible, lower with control. Start with two legs if needed.",
+     "dose": "Every other day (Rathleff). 10 reps twice daily, building up (St George's).",
+     "camera": "good.",
+     "evidence": "Guideline (grade B) plus RCT."
+    },
+    {
+     "id": "HEEL-07",
+     "name": "Heel raise progression: double leg, then step, then single leg",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Strength",
+     "cue": "Lower slowly toward the floor from the step edge.",
+     "dose": "Heavy slow, every other day, 12RM progressing to 8RM (trial cited in the guideline).",
+     "camera": "good.",
+     "evidence": "Guideline."
+    },
+    {
+     "id": "HEEL-08",
+     "name": "Towel scrunch",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength (small foot muscles)",
+     "cue": "Heel down, scrunch the towel in with the toes.",
+     "dose": "20 reps daily (AAOS).",
+     "camera": "poor.",
+     "evidence": "Programme, backed by the guideline."
+    },
+    {
+     "id": "HEEL-09",
+     "name": "Band inversion and eversion",
+     "position": "sitting",
+     "positionDetail": "Seated",
+     "category": "Strength",
+     "cue": "Heel still, turn the foot in, then out, against the band.",
+     "dose": "Per clinician.",
+     "camera": "poor.",
+     "evidence": "Guideline (grade B)."
+    },
+    {
+     "id": "HEEL-10",
+     "name": "Hamstring stretch, heel on a step",
+     "position": "standing",
+     "positionDetail": "Standing",
+     "category": "Stretch",
+     "cue": "Toes up, back straight, lean forward.",
+     "dose": "Hold up to 10 s (Sherwood).",
+     "camera": "good.",
+     "evidence": "Programme, backed by the guideline."
+    }
+   ]
+  }
+ ]
+}

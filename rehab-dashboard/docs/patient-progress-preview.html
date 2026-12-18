@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patient progress · Smartan Rehab design preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f9f8;color:#18352f;font:16px/1.5 system-ui,sans-serif}main,header>div{max-width:1060px;margin:auto;padding:0 24px}header{background:#0f2b27;color:white}header>div,.row,.controls,.segments{display:flex;align-items:center;justify-content:space-between;gap:14px}header>div{height:60px}header small{color:#c2ddd6}main{padding-block:32px}p,h1,h2,h3{margin:0}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.05em}h2{font-size:23px;letter-spacing:-.035em}small,.muted{color:#536963}.crumb{font-size:13px;margin-bottom:16px}.controls,.panel{background:white;border:1px solid #d7e3df;border-radius:16px;padding:20px;margin-top:18px}.controls{flex-wrap:wrap}label,legend{font-size:13px;font-weight:650}select,button{font:inherit;color:inherit}select{display:block;background:white;padding:9px 32px 9px 10px;border:1px solid #a7bcb5;border-radius:8px;margin-top:5px}fieldset{margin:0;padding:0;border:0}.segments{background:#eff4f2;border-radius:10px;padding:4px;gap:2px;margin-top:4px}button{border:0;border-radius:7px;padding:9px 13px;cursor:pointer;background:transparent;font-size:14px}button[aria-pressed=true]{background:#0f5548;color:white}button:focus-visible,select:focus-visible{outline:3px solid #cf801a;outline-offset:2px}.hero{background:#103c33;color:white;border-radius:20px;padding:clamp(22px,4vw,38px);margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}.hero small{color:#c4dfd8}.hero h2{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:10px 0}.hero p{color:#d6eae5}.meter{margin:10px 0}.meter div{display:flex;justify-content:space-between;font-size:14px}.rail{height:8px;border-radius:5px;background:#30564d;display:block;margin-top:5px}.fill{display:block;height:100%;background:#9ccaba;border-radius:inherit}.latest .fill{background:#c7eb88}.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.metric,.session{padding:15px 0;border-bottom:1px solid #e0e9e5}.metric:last-child,.session:last-child{border:0;padding-bottom:0}.metric small,.session small{display:block}.value{font-size:19px;font-weight:650}.tag{display:inline-block;background:#e6f3ee;color:#185744;padding:3px 8px;border-radius:6px;font-size:12px}.neutral{background:#edf1ef;color:#42564f}.worse{background:#fff0db;color:#754715}.session{display:grid;grid-template-columns:16px 1fr;gap:10px}.dot{height:11px;width:11px;background:#10806c;border:2px solid white;outline:1px solid #78a99a;border-radius:50%;margin-top:6px}@media(max-width:700px){main,header>div{padding-inline:16px}.hero,.grid{grid-template-columns:1fr;gap:12px}.grid{gap:0}.controls{align-items:flex-start}.segments button{padding-inline:10px}}
+</style>
+<header><div><strong>Smartan Rehab</strong><small>Design preview · Sample patient</small></div></header>
+<main><p class="crumb muted">Physio dashboard &nbsp;/&nbsp; Patients &nbsp;/&nbsp; Asha Rao</p>
+<h1>Patient progress</h1><p class="muted">Asha Rao · Right knee exercise history</p>
+<div class="controls"><label>Exercise<select id="exercise"><option>Heel slides</option><option>Seated knee bends</option><option>Standing knee bends</option></select></label>
+<fieldset><legend>Compare latest session with</legend><div class="segments"><button id="baseline" aria-pressed="true">Day 0 intake</button><button id="previous" aria-pressed="false">Previous session</button></div></fieldset></div>
+<div id="results" aria-live="polite"></div></main>
+<script>
+const exercises = [
+  [[72,5,6],[88,3,9],[88,2,10]],
+  [[80,4,8],[94,2,10],[90,3,10]],
+  [null,null,[65,null,5]]
+];
+const dates = ['1 Dec','5 Dec','9 Dec'];
+const sources = ['Phone recording from initial assessment','Previous phone session','Latest phone session'];
+const select = document.querySelector('select');
+const buttons = [...document.querySelectorAll('button')];
+let reference = 0;
+function render(){
+  const sessions = exercises[select.selectedIndex];
+  const prior = sessions[reference], latest = sessions[2];
+  const refName = reference === 0 ? 'Day 0' : 'previous session';
+  const delta = prior ? latest[0]-prior[0] : null;
+  const headline = delta === null ? 'First recording available' : delta === 0 ? 'Knee bend held steady' : Math.abs(delta)+'° '+(delta>0?'more':'less')+' knee bend';
+  const narrative = prior ? 'Asha reached '+latest[0]+'° in the latest '+select.value.toLowerCase()+' session, compared with '+prior[0]+'° at '+(reference?'the ':'')+refName+'.' :
+    'There is no '+refName+' recording for this exercise. The latest readings are available below.';
+  const format = (v,unit) => v == null ? 'Unrecorded' : v+unit;
+  const bars = [reference,2].filter(i=>sessions[i]).map(i=>`<div class="meter ${i===2?'latest':''}"><div><span>${i===2?'Latest':reference?'Previous':'Day 0'} · ${dates[i]}</span><strong>${sessions[i][0]}°</strong></div><span class="rail"><span class="fill" style="width:${sessions[i][0]/120*100}%"></span></span></div>`).join('');
+  const metrics = ['Maximum knee bend','Pain reported by Asha','Completed repetitions'].map((name,i)=>{
+    const unit = ['°','/10',' reps'][i];
+    const change = prior && prior[i]!=null && latest[i]!=null ? latest[i]-prior[i] : null;
+    const meaning = change===null?'Comparison unavailable':change===0?'Unchanged':i===1?(change<0?'Less pain':'More pain'):i===0?(change>0?'More bend':'Less bend'):(change>0?'More reps':'Fewer reps');
+    const tone = change==null || change===0 || i===2?'neutral':(i===1?change>0:change<0)?'worse':'';
+    return `<div class="metric"><div class="row"><strong>${name}</strong><span class="tag ${tone}">${meaning}</span></div><div class="value">${format(latest[i],unit)}</div><small>${prior ? format(prior[i],unit)+' at '+refName : 'No matching reference session'}</small></div>`;
+  }).join('');
+  const timeline = [2,1,0].filter(i=>sessions[i]).map(i=>`<div class="session"><span class="dot"></span><div><strong>${dates[i]} · ${sessions[i][0]}° bend</strong><small>${sources[i]}</small><small>${sessions[i][2]} reps · ${sessions[i][1]===null?'Pain unrecorded':'Pain '+sessions[i][1]+'/10'}</small></div></div>`).join('');
+  document.querySelector('#results').innerHTML = `<section class="hero"><div><small>${select.value} · Since ${reference?'previous session':'Day 0'}</small><h2>${headline}</h2><p>${narrative}</p></div><div>${bars}</div></section><div class="grid"><section class="panel"><h2>What changed?</h2><small>Latest readings against the selected reference</small>${metrics}</section><section class="panel"><h2>Recording history</h2><small>${select.value} · Most recent first</small>${timeline}</section></div>`;
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===reference)));
+}
+buttons.forEach((button,i)=>button.addEventListener('click',()=>{reference=i;render()}));
+select.addEventListener('change',render);
+render();
+</script>
+</html>

@@ -1,0 +1,65 @@
+rules_version = '2';
+
+// Smartan Rehab - Storage rules.
+//
+// Shared with the mobile app, like firestore.rules: a deploy replaces every rule
+// in the project. The app-owned section below is agreed with the app team.
+//
+// Uploads from the dashboard go through server actions using the Admin SDK, which
+// bypasses these rules. What is written here governs the browser and the app.
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Images and video only, and small enough that a bad client cannot fill the bucket.
+    function isImage() {
+      return request.resource.contentType.matches('image/.*')
+        && request.resource.size < 10 * 1024 * 1024;
+    }
+
+    /* ---------- App-owned. Agree any change with the app team. ---------- */
+
+    // A patient records their own sessions.
+    match /gym_sessions/{uid}/{allPaths=**} {
+      allow read: if isSelf(uid);
+      allow write: if isSelf(uid) && request.resource.size < 200 * 1024 * 1024;
+    }
+
+    // A patient's own face capture.
+    match /user_faces/{uid}/{allPaths=**} {
+      allow read: if isSelf(uid);
+      allow write: if isSelf(uid) && isImage();
+    }
+
+    /* ---------- Dashboard-owned ---------- */
+
+    // The version 1 starter library. Readable by anyone signed in; written only
+    // by scripts/storage.mjs through the Admin SDK.
+    match /rehab_workouts/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Workspace files: exercise images, chat and page attachments.
+    // Reads are deliberately not scoped further here - a download URL already
+    // carries an unguessable token, and membership is enforced when the path is
+    // handed out. Writes go through the server.
+    match /workspaces/{workspaceId}/{allPaths=**} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Anything not matched above is denied.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+/* General Assessment: the "sent" moment after Send, before the window closes. */
+
+.ga-sent {
+  animation: ga-fade 0.25s ease-out both;
+}
+
+/* The paper plane leaves first... */
+.ga-sent-plane {
+  animation: ga-fly 0.6s cubic-bezier(0.5, 0, 0.75, 0) 0.1s both;
+}
+
+/* ...then the badge lands where it was, and its tick draws in. */
+.ga-sent-badge {
+  animation: ga-pop 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) 0.55s both;
+}
+
+.ga-sent-ring {
+  animation: ga-ring 1s ease-out 0.8s both;
+}
+
+.ga-sent-tick {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  animation: ga-draw 0.4s ease-out 0.85s forwards;
+}
+
+.ga-sent-text {
+  animation: ga-rise 0.45s ease-out 0.9s both;
+}
+
+@keyframes ga-fade {
+  from { opacity: 0; }
+}
+
+@keyframes ga-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  25% { transform: translate(-6px, 6px) rotate(-8deg) scale(0.95); opacity: 1; }
+  100% { transform: translate(140px, -120px) rotate(12deg) scale(0.6); opacity: 0; }
+}
+
+@keyframes ga-pop {
+  from { transform: scale(0.3); opacity: 0; }
+}
+
+@keyframes ga-ring {
+  from { transform: scale(0.85); opacity: 0.55; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+@keyframes ga-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes ga-rise {
+  from { transform: translateY(8px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-sent,
+  .ga-sent-badge,
+  .ga-sent-ring,
+  .ga-sent-text {
+    animation: none;
+  }
+  .ga-sent-plane {
+    display: none;
+  }
+  .ga-sent-tick {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The picker: an exercise slides into the "To send" panel when it is added. */
+.ga-slide-in {
+  animation: ga-slide 0.25s ease-out both;
+}
+
+@keyframes ga-slide {
+  from { transform: translateX(16px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-slide-in {
+    animation: none;
+  }
+}

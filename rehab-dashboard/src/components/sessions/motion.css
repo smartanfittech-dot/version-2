@@ -1,0 +1,710 @@
+/**
+ * Motion Replay — clinical review interface
+ *
+ * The rehab viewer's design system, in the Smartan Rehab wireflow palette. `.motion-tokens` carries the palette and
+ * is worn by every surface that wants it — the replay shell and the session
+ * drawer it opens from — while `.motion-root` adds the shell's own density and
+ * layout. Both are scoped, so none of this touches the rest of the dashboard.
+ * Light-first, with a matched dark mode for darkened assessment rooms.
+ *
+ * Every rule is prefixed with `.motion-root`, which keeps it unlayered — so it
+ * wins over Tailwind v4's utility layer inside the modal, and applies nowhere
+ * else. That is also why none of this needs `@layer base`.
+ */
+
+.motion-tokens {
+  color-scheme: light;
+
+  /* surfaces */
+  --page:        #EEF2F1;
+  --surface:     #ffffff;
+  --surface-2:   #F7F9F8;
+  --surface-3:   #EEF2F1;
+  --border:      #E3E8E6;
+  --border-2:    #D5DCDA;
+
+  /* type */
+  --ink:         #1A1F1E;
+  --ink-2:       #3F4745;
+  --ink-3:       #6B7572;
+  --ink-4:       #9AA5A1;
+
+  /* brand */
+  --brand:       #10806C;
+  --brand-2:     #0F8A73;
+  --brand-wash:  #E3F3EF;
+
+  /* clinical status */
+  --critical:      #C8372D;
+  --critical-wash: #FDECEC;
+  --critical-line: #fecdca;
+  --caution:       #B8660B;
+  --caution-wash:  #FDF1E3;
+  --caution-line:  #fedf89;
+  --note:          #6D3FD1;
+  --note-wash:     #F1EAFD;
+  --note-line:     #d9d6fe;
+  --pass:          #1D8A4A;
+  --pass-wash:     #E6F6EC;
+  --pass-line:     #abefc6;
+
+  --r:      10px;
+  --r-sm:   7px;
+  --r-lg:   14px;
+  --shadow-sm: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+  --shadow:    0 4px 8px -2px rgba(16,24,40,.08), 0 2px 4px -2px rgba(16,24,40,.05);
+
+  --mono: var(--font-plex-mono), 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+}
+
+/* The shell's own density; the drawer keeps the dashboard's. */
+.motion-root {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.motion-tokens[data-theme="dark"] {
+  color-scheme: dark;
+  --page:        #0d1219;
+  --surface:     #141b25;
+  --surface-2:   #1a222e;
+  --surface-3:   #222c3a;
+  --border:      #26313f;
+  --border-2:    #34404f;
+  --ink:         #eaeff7;
+  --ink-2:       #a7b4c7;
+  --ink-3:       #7f8da2;
+  --ink-4:       #64718a;
+  --brand:       #4FC1A9;
+  --brand-2:     #6FD3BE;
+  --brand-wash:  #0E2E28;
+  --critical:      #fda29b;
+  --critical-wash: #2a1614;
+  --critical-line: #5b2320;
+  --caution:       #fec84b;
+  --caution-wash:  #2a1f0e;
+  --caution-line:  #5c421a;
+  --note:          #b8a6f4;
+  --note-wash:     #201c33;
+  --note-line:     #3c3363;
+  --pass:          #75e0a7;
+  --pass-wash:     #0d2418;
+  --pass-line:     #1f4d33;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow:    0 4px 10px -2px rgba(0,0,0,.5);
+}
+
+/*
+ * Dark mode for everything inside the replay that is styled with the
+ * dashboard's Tailwind colours (the analysis and rep panels, annotate and
+ * message panels) rather than the tokens above. Tailwind v4 utilities read
+ * `var(--color-*)`, so redefining those here re-themes them in place; white
+ * surfaces are mapped explicitly, because redefining --color-white would also
+ * darken white text on brand buttons.
+ */
+.motion-root[data-theme="dark"] {
+  --color-sr-page:         var(--page);
+  --color-sr-shelf:        var(--surface-2);
+  --color-sr-line:         var(--border);
+  --color-sr-control:      var(--border-2);
+  --color-sr-ink:          var(--ink);
+  --color-sr-body:         var(--ink-2);
+  --color-sr-muted:        var(--ink-3);
+  --color-sr-primary:      var(--brand);
+  --color-sr-primary-soft: var(--brand-wash);
+  --color-sr-grey-soft:    var(--surface-3);
+  --color-sr-red:          var(--critical);
+  --color-sr-red-soft:     var(--critical-wash);
+  --color-sr-amber:        var(--caution);
+  --color-sr-amber-soft:   var(--caution-wash);
+  --color-sr-green:        var(--pass);
+  --color-sr-green-soft:   var(--pass-wash);
+  --color-sr-purple:       var(--note);
+  --color-sr-purple-soft:  var(--note-wash);
+  --color-sr-blue:         #84adf0;
+  --color-sr-blue-soft:    #16233a;
+
+  --color-gray-50:  var(--surface-2);
+  --color-gray-100: var(--surface-3);
+  --color-gray-200: var(--border);
+  --color-gray-300: var(--border-2);
+  --color-gray-400: var(--ink-3);
+  --color-gray-500: var(--ink-3);
+  --color-gray-600: var(--ink-2);
+  --color-gray-700: var(--ink-2);
+  --color-gray-800: var(--ink);
+  --color-gray-900: var(--ink);
+}
+.motion-root[data-theme="dark"] .bg-white { background-color: var(--surface); }
+.motion-root[data-theme="dark"] .hover\:bg-white:hover { background-color: var(--surface-2); }
+.motion-root[data-theme="dark"] .text-black { color: var(--ink); }
+.motion-root[data-theme="dark"] input,
+.motion-root[data-theme="dark"] textarea,
+.motion-root[data-theme="dark"] select {
+  color: var(--ink);
+}
+
+/* ============================================================== structure */
+
+.motion-root .m-shell {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  grid-template-rows: 68px 1fr;
+  height: 100%;
+  min-height: 0;
+  background: var(--page);
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+/*
+ * In the page (a patient's Sessions tab): no frame of its own. The topbar
+ * becomes the page's header, and the stage and the analysis sit below it as
+ * two separate cards on the page background.
+ */
+.motion-root .m-shell.m-shell-page {
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  row-gap: 14px;
+  /* The theme's own page colour - the dashboard's in light, dark in dark mode,
+     so the white dark-mode text never lands on the light page behind. */
+  background: var(--page);
+  padding: 14px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.motion-root .m-shell-page > .m-stage,
+.motion-root .m-shell-page > .m-panel {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.motion-root .m-topbar.m-topbar-page {
+  background: transparent;
+  border-bottom: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+.motion-root .m-page-title { min-width: 0; margin-right: 8px; }
+.motion-root .m-page-title h1 {
+  font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.motion-root .m-page-title p { font-size: 12.5px; color: var(--ink-3); }
+.motion-root .m-tool.m-tool-outline {
+  background: var(--surface); border: 1px solid var(--border-2); color: var(--ink); font-weight: 600;
+}
+.motion-root .m-tool.m-tool-outline:disabled { opacity: .45; cursor: default; }
+
+/* ---------------------------------------------------------------- topbar */
+
+.motion-root .m-topbar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 18px;
+  background: var(--surface);
+  border-bottom: 2px solid var(--border-2);
+  z-index: 30;
+}
+
+.motion-root .m-brand { display: flex; align-items: center; gap: 10px; padding-right: 6px; min-width: 0; }
+.motion-root .m-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: linear-gradient(140deg, var(--brand-2), var(--brand));
+  display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(14,116,144,.35);
+  color: #fff;
+}
+.motion-root .m-brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.motion-root .m-brand-txt b {
+  font-size: 13px; font-weight: 650; letter-spacing: -.01em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.motion-root .m-brand-txt span {
+  font-size: 9.5px; color: var(--ink-4); font-weight: 600;
+  text-transform: uppercase; letter-spacing: .09em;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.motion-root .m-divider { width: 1px; height: 26px; background: var(--border); flex-shrink: 0; }
+
+.motion-root .m-field { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.motion-root .m-field > label,
+.motion-root .m-field > span:first-child {
+  font-size: 9px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--ink-4); padding-left: 2px;
+}
+.motion-root .m-select-wrap { position: relative; display: flex; }
+.motion-root .m-select-wrap::after {
+  content: ''; position: absolute; right: 10px; top: 50%; width: 6px; height: 6px;
+  border-right: 1.6px solid var(--ink-4); border-bottom: 1.6px solid var(--ink-4);
+  transform: translateY(-70%) rotate(45deg); pointer-events: none;
+}
+.motion-root .m-select {
+  appearance: none; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border-2); border-radius: var(--r-sm);
+  padding: 5px 28px 5px 10px; font-size: 12px; font-weight: 500;
+  max-width: 290px; min-width: 150px;
+  text-overflow: ellipsis; white-space: nowrap;
+  box-shadow: var(--shadow-sm); transition: border-color .15s, box-shadow .15s;
+}
+.motion-root .m-select:hover { border-color: var(--ink-4); }
+.motion-root .m-select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-wash); }
+
+/* A protocol the reviewer cannot change — shown, not offered. */
+.motion-root .m-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 27px; padding: 0 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--r-sm); font-size: 12px; font-weight: 500; color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.motion-root .m-spacer { flex: 1; }
+
+.motion-tokens .m-tool {
+  height: 32px; min-width: 32px; padding: 0 9px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: var(--r-sm); color: var(--ink-2);
+  border: 1px solid transparent; font-size: 12px; font-weight: 550;
+  background: none; cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.motion-tokens .m-tool:hover { background: var(--surface-2); color: var(--ink); border-color: var(--border); }
+
+/* ----------------------------------------------------------------- stage */
+
+.motion-root .m-stage {
+  position: relative; display: flex; flex-direction: column;
+  min-width: 0; overflow: hidden; background: var(--page);
+}
+.motion-root .m-canvas-host {
+  flex: 1; position: relative; min-height: 0;
+  /* Studio backdrop: the WebGL canvas is transparent, so this gradient is the
+     lit space the figure stands in. */
+  background: radial-gradient(120% 85% at 50% 8%, #ffffff 0%, #eaeef5 46%, #dbe2ec 100%);
+}
+.motion-root[data-theme="dark"] .m-canvas-host {
+  /* A dark teal studio, matching the brand colour, instead of a neutral navy. */
+  background: radial-gradient(120% 85% at 50% 8%, #1c3a30 0%, #11261f 48%, #081713 100%);
+}
+
+.motion-root .m-hud { position: absolute; inset: 0; pointer-events: none; }
+.motion-root .m-hud > * { pointer-events: auto; }
+.motion-root .m-hud-tr { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 8px; }
+.motion-root .m-hud-br { position: absolute; bottom: 16px; right: 16px; display: flex; gap: 8px; }
+
+.motion-root .m-toolbar-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
+  padding: 7px 14px; font-size: 12.5px; font-weight: 650; color: var(--ink-2);
+  box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.motion-root .m-toolbar-pill b { color: var(--ink); font-weight: 700; }
+.motion-root button.m-toolbar-pill { cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.motion-root button.m-toolbar-pill:hover { background: var(--surface-2); }
+.motion-root button.m-toolbar-pill.on { color: var(--brand); border-color: var(--brand); background: var(--brand-wash); }
+
+.motion-root .m-angle-eye {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
+  background: var(--surface); border: 1px solid var(--border); color: var(--ink-3);
+  box-shadow: var(--shadow-sm); cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+}
+.motion-root .m-angle-eye:hover { background: var(--surface-2); color: var(--ink); }
+.motion-root .m-angle-eye.on { color: var(--brand); border-color: var(--brand); background: var(--brand-wash); }
+
+.motion-root .m-hud-bl {
+  position: absolute; bottom: 16px; left: 16px;
+  display: flex; gap: 7px; flex-wrap: wrap; max-width: 60%;
+}
+.motion-root .m-hud-top {
+  position: absolute; top: 16px; left: 50%; transform: translateX(-50%);
+  display: flex; justify-content: center;
+}
+.motion-root .m-hint {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--brand); color: #fff;
+  border-radius: 999px; padding: 7px 8px 7px 13px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+  box-shadow: var(--shadow);
+  animation: m-hint-in .18s ease-out;
+}
+.motion-root .m-hint-close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2); color: #fff;
+  cursor: pointer; margin-left: 2px;
+}
+.motion-root .m-hint-close:hover { background: rgba(255, 255, 255, 0.32); }
+@keyframes m-hint-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* A figure tag while the frame on screen sits inside the card's own reading
+   window (card_overlay.js's `.cardTag.lead`) - brighter border and backdrop,
+   same read as the app's. The base look is set inline (TAG_STYLE), so this
+   needs to win over it. */
+.motion-root [data-stage-tag].tag-lead {
+  background: rgba(10, 28, 21, 0.88) !important;
+  border-color: rgba(126, 209, 168, 0.5) !important;
+}
+
+.motion-root .m-pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 999px; padding: 5px 12px;
+  font-size: 11.5px; font-weight: 550; color: var(--ink-2);
+  box-shadow: var(--shadow-sm); white-space: nowrap;
+}
+.motion-root .m-pill b { color: var(--ink); font-weight: 650; }
+.motion-root .m-pill.m-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.motion-root .m-segmented {
+  display: flex; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--r-sm); overflow: hidden; box-shadow: var(--shadow-sm);
+}
+.motion-root .m-segmented button {
+  padding: 6px 11px; font-size: 11.5px; font-weight: 600; color: var(--ink-3);
+  background: none; border: none; cursor: pointer;
+  transition: background .14s, color .14s;
+}
+.motion-root .m-segmented button + button { border-left: 1px solid var(--border); }
+.motion-root .m-segmented button:hover { background: var(--surface-2); color: var(--ink); }
+.motion-root .m-segmented button.on { background: var(--brand); color: #fff; }
+
+.motion-root .m-stage-empty {
+  position: absolute; inset: 0; display: grid; place-content: center;
+  justify-items: center; gap: 12px; text-align: center; color: var(--ink-3);
+  padding: 24px;
+}
+.motion-root .m-stage-empty b { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.motion-root .m-stage-empty span { font-size: 12.5px; max-width: 280px; }
+
+/* ------------------------------------------------------------- transport */
+
+.motion-root .m-transport {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 11px 16px 13px; display: flex; flex-direction: column; gap: 10px;
+  flex-shrink: 0;
+}
+
+.motion-root .m-track-labels {
+  display: flex; gap: 14px; align-items: center;
+  font-size: 9.5px; font-weight: 650; text-transform: uppercase;
+  letter-spacing: .07em; color: var(--ink-4);
+}
+.motion-root .m-track-labels i {
+  width: 8px; height: 8px; border-radius: 2px; margin-right: 5px;
+  display: inline-block; vertical-align: -1px;
+}
+.motion-root .m-track-labels .m-spacer { flex: 1; }
+
+.motion-root .m-tl-wrap { position: relative; height: 44px; cursor: pointer; user-select: none; }
+.motion-root .m-tl-wrap canvas { display: block; width: 100%; height: 44px; border-radius: var(--r-sm); }
+.motion-root .m-playhead {
+  position: absolute; top: -3px; bottom: -3px; width: 2px;
+  background: var(--ink); pointer-events: none; border-radius: 2px;
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.motion-root .m-playhead::after {
+  content: ''; position: absolute; top: -4px; left: 50%; width: 9px; height: 9px;
+  transform: translateX(-50%); background: var(--ink);
+  border-radius: 2px; box-shadow: 0 0 0 1.5px var(--surface);
+}
+
+.motion-root .m-controls { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+.motion-root .m-play {
+  width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+  display: grid; place-items: center; background: var(--brand); color: #fff;
+  border: none; cursor: pointer;
+  box-shadow: 0 1px 3px rgba(14,116,144,.4);
+  transition: transform .12s, background .15s;
+}
+.motion-root .m-play:hover { background: var(--brand-2); transform: scale(1.05); }
+
+.motion-root .m-step {
+  width: 34px; height: 34px; border-radius: var(--r-sm);
+  display: grid; place-items: center; color: var(--ink-2);
+  border: 1px solid var(--border-2); background: var(--surface);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm); transition: background .14s, color .14s;
+}
+.motion-root .m-step:hover { background: var(--surface-2); color: var(--ink); }
+
+.motion-root .m-readout {
+  font-family: var(--mono); font-size: 11.5px; color: var(--ink-3);
+  font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 3px;
+}
+.motion-root .m-readout b { color: var(--ink); font-weight: 600; }
+
+.motion-root .m-chipset {
+  display: flex; gap: 3px; background: var(--surface-2);
+  border: 1px solid var(--border); border-radius: var(--r-sm); padding: 3px;
+}
+.motion-root .m-chipset button {
+  padding: 3px 9px; font-size: 10.5px; font-weight: 650; border-radius: 5px;
+  color: var(--ink-3); background: none; border: none; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.motion-root .m-chipset button:hover { color: var(--ink); }
+.motion-root .m-chipset button.on { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+.motion-root .m-switch {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+  font-size: 11.5px; font-weight: 550; color: var(--ink-2);
+  background: var(--surface); border: 1px solid var(--border-2);
+  border-radius: var(--r-sm); box-shadow: var(--shadow-sm);
+  cursor: pointer; transition: all .15s;
+}
+.motion-root .m-switch:hover { background: var(--surface-2); color: var(--ink); }
+.motion-root .m-switch.on { color: var(--brand); border-color: var(--brand); background: var(--brand-wash); }
+.motion-root .m-switch .m-led {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--border-2);
+  transition: background .15s;
+}
+.motion-root .m-switch.on .m-led { background: var(--brand); box-shadow: 0 0 0 2.5px var(--brand-wash); }
+
+/* ----------------------------------------------------------------- panel */
+
+.motion-root .m-panel {
+  background: var(--surface); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+}
+
+.motion-root .m-verdict {
+  padding: 15px 18px 14px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 15px; flex-shrink: 0;
+}
+.motion-root .m-gauge { position: relative; width: 66px; height: 66px; flex-shrink: 0; }
+.motion-root .m-gauge svg { transform: rotate(-90deg); display: block; }
+.motion-root .m-gauge .m-track { stroke: var(--surface-3); }
+.motion-root .m-gauge .m-fill { stroke-linecap: round; transition: stroke-dashoffset .3s ease, stroke .3s; }
+.motion-root .m-gauge .m-num {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 21px; font-weight: 700; letter-spacing: -.03em;
+  font-variant-numeric: tabular-nums;
+}
+.motion-root .m-verdict-txt { min-width: 0; flex: 1; }
+.motion-root .m-verdict-txt .m-status { font-size: 15px; font-weight: 650; letter-spacing: -.015em; }
+.motion-root .m-verdict-txt .m-sub {
+  font-size: 11.5px; color: var(--ink-3); margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.motion-root .m-verdict-txt .m-meta { font-size: 11px; color: var(--ink-4); margin-top: 5px; }
+
+.motion-root .m-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 15px 16px 22px; }
+
+.motion-root .m-scroll::-webkit-scrollbar { width: 10px; }
+.motion-root .m-scroll::-webkit-scrollbar-track { background: transparent; }
+.motion-root .m-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-2); border-radius: 6px;
+  border: 3px solid transparent; background-clip: content-box;
+}
+
+/* ------------------------------------------------- Left vs Right (SideCompare.tsx) */
+/* The phone's side colours: mint left, amber right; deeper in light so they read on white. */
+.motion-root { --side-left: #0E9F78; --side-right: #C27A0E; }
+.motion-root[data-theme="dark"] { --side-left: #2FE3B0; --side-right: #FFC46B; }
+
+.motion-root .m-sides {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px;
+}
+.motion-root .m-side { border-radius: 12px; overflow: hidden; min-height: 0; }
+.motion-root .m-side-note {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 13px; color: var(--ink-3); pointer-events: none;
+}
+.motion-root .m-side-pill {
+  position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center; gap: 7px;
+  height: 28px; padding: 0 11px 0 4px; border-radius: 999px;
+  background: rgba(0,0,0,.55); color: #F4FFF8; font-size: 12.5px; font-weight: 600;
+}
+.motion-root .m-side-mark {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; color: #02120C;
+}
+.motion-root .m-side-mark-left { background: #2FE3B0; }
+.motion-root .m-side-mark-right { background: #FFC46B; }
+.motion-root .m-side-open {
+  position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  background: rgba(0,0,0,.4); color: #F4FFF8; border: 1px solid rgba(255,255,255,.18);
+}
+.motion-root .m-side-open:hover { background: rgba(0,0,0,.6); }
+
+.motion-root .m-sides-transport {
+  display: flex; align-items: center; gap: 14px; padding: 10px 16px 14px;
+  background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0;
+}
+.motion-root .m-play:disabled { opacity: .45; cursor: default; transform: none; }
+.motion-root .m-sides-scrub { flex: 1; accent-color: var(--brand); cursor: pointer; }
+
+.motion-root .m-sides-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.motion-root .m-sides-table th {
+  font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--ink-3); text-align: right; padding: 0 0 9px 8px;
+}
+.motion-root .m-sides-table th:first-child,
+.motion-root .m-sides-table td:first-child { text-align: left; padding-left: 0; }
+.motion-root .m-sides-table td {
+  border-top: 1px solid var(--border); padding: 11px 0 11px 8px; text-align: right;
+  font-size: 17px; font-weight: 650; color: var(--ink); vertical-align: top;
+}
+.motion-root .m-sides-table td:first-child { font-size: 13.5px; font-weight: 500; padding-top: 13px; }
+.motion-root .m-sides-table th.m-side-left::before,
+.motion-root .m-sides-table th.m-side-right::before {
+  content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%;
+  background: currentColor; margin-right: 5px; vertical-align: 1px;
+}
+.motion-root .m-sides-table .m-side-left { color: var(--side-left); }
+.motion-root .m-sides-table .m-side-right { color: var(--side-right); }
+.motion-root .m-side-bar {
+  display: block; margin: 6px 0 0 auto; width: 58px; height: 3px; border-radius: 999px;
+  background: var(--surface-3); overflow: hidden; direction: rtl;
+}
+.motion-root .m-side-bar i { display: block; height: 100%; background: currentColor; opacity: .85; }
+.motion-root .m-sides-empty { font-size: 13px; color: var(--ink-3); }
+.motion-root .m-sides-warning { margin-top: 12px; font-size: 13px; color: var(--caution); }
+
+/* Left vs Right: a row brings both bodies to its reading (side_focus.dart). */
+.motion-root .m-sides-row { cursor: pointer; transition: background .14s; }
+.motion-root .m-sides-row:hover td { background: var(--surface-2); }
+.motion-root .m-sides-row:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.motion-root .m-sides-row.on td { background: var(--brand-wash); }
+.motion-root .m-sides-row.on td:first-child { box-shadow: inset 3px 0 0 var(--brand); padding-left: 9px; font-weight: 650; }
+.motion-root .m-sides-row td:first-child { padding-left: 0; transition: padding .14s; }
+.motion-root .m-sides-release {
+  flex-shrink: 0; height: 30px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+  font-size: 12px; font-weight: 600; color: var(--brand);
+  background: var(--brand-wash); border: 1px solid var(--brand);
+}
+
+/* Each side's own cards, a sub-pane per side under the table. */
+.motion-root .m-sides-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 20px 0 14px; padding: 4px;
+  border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.motion-root .m-sides-tabs button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 34px; border-radius: 9px; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 600; color: var(--ink-3); background: none;
+  transition: background .14s, color .14s;
+}
+.motion-root .m-sides-tabs button:hover { color: var(--ink); }
+.motion-root .m-sides-tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.motion-root .m-sides-tabs button:not(.on) .m-side-mark { opacity: .55; }
+
+/* ------------------------------------------------- Angles (AnglesPanel.tsx) */
+/* A mirrored rail per joint at the top of the panel: left leg mint, right leg amber. */
+.motion-root .m-angles { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; font-variant-numeric: tabular-nums; }
+.motion-root .m-angles-empty { font-size: 12.5px; color: var(--ink-3); }
+.motion-root .m-angles-head,
+.motion-root .m-rail {
+  display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; column-gap: 6px;
+}
+.motion-root .m-angles-head { padding-bottom: 6px; font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.motion-root .m-angles-head > span { display: inline-flex; align-items: center; gap: 6px; }
+.motion-root .m-angles-head .m-side-mark { width: 17px; height: 17px; font-size: 10px; }
+.motion-root .m-angles-head .m-angles-head-r { justify-self: end; }
+.motion-root .m-rail { padding: 6px 0; border-top: 1px solid var(--border); }
+.motion-root .m-rail-joint { text-align: center; font-size: 12px; font-weight: 650; color: var(--ink); }
+.motion-root .m-rail-side {
+  display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 4px 5px; border-radius: 8px;
+  border: none; background: none; font: inherit; text-align: inherit;
+}
+.motion-root .m-rail-left { align-items: flex-end; color: var(--side-left); }
+.motion-root .m-rail-right { align-items: flex-start; color: var(--side-right); }
+.motion-root button.m-rail-side { cursor: pointer; transition: background .14s; }
+.motion-root button.m-rail-side:hover { background: var(--surface-2); }
+.motion-root button.m-rail-side:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.motion-root .m-rail-side.on { background: var(--brand-wash); box-shadow: inset 0 0 0 1px currentColor; }
+.motion-root .m-rail-text { display: flex; align-items: baseline; gap: 5px; max-width: 100%; white-space: nowrap; }
+.motion-root .m-rail-move { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; color: var(--ink-2); }
+.motion-root .m-rail-deg { flex-shrink: 0; font-size: 15px; font-weight: 650; color: currentColor; }
+.motion-root .m-rail-track {
+  position: relative; display: block; width: 100%; height: 6px; border-radius: 999px; background: var(--surface-3);
+}
+.motion-root .m-rail-band { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: currentColor; opacity: .32; }
+.motion-root .m-rail-dot {
+  position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+  background: currentColor; box-shadow: 0 0 0 2px var(--surface); transform: translate(-50%, -50%);
+}
+.motion-root .m-rail-left .m-rail-dot { transform: translate(50%, -50%); }
+/* The neck and the trunk of a single take: one reading, centred. */
+
+/* ------------------------------------- Panel tabs and Progress (ProgressPanel.tsx) */
+/* The patient app's Progress chart: a deep green card in both themes, the app's own colours. */
+.motion-root .m-panel-tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px 16px 0; padding: 4px; flex-shrink: 0;
+  border-radius: 12px; background: var(--surface-2); border: 1px solid var(--border);
+}
+.motion-root .m-panel-tabs button {
+  height: 34px; border-radius: 9px; border: none; cursor: pointer; background: none;
+  font-size: 13px; font-weight: 600; color: var(--ink-3); transition: background .14s, color .14s;
+}
+.motion-root .m-panel-tabs button:hover { color: var(--ink); }
+.motion-root .m-panel-tabs button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+
+.motion-root .m-prog-empty { font-size: 12.5px; color: var(--ink-3); padding: 6px 2px; }
+.motion-root .m-prog-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.motion-root .m-prog-tabs button {
+  height: 30px; padding: 0 13px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+  font-size: 12.5px; font-weight: 600;
+}
+.motion-root .m-prog-tabs button.on { background: #0D4F48; border-color: #0D4F48; color: #F4FFF8; }
+
+.motion-root .m-prog-card {
+  background: #0B3F39; color: #F4FFF8; border-radius: 18px; padding: 18px 16px 16px;
+  font-variant-numeric: tabular-nums;
+}
+.motion-root .m-prog-eyebrow {
+  font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: #BCDCD1;
+}
+.motion-root .m-prog-big {
+  display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 10px;
+  font-size: 44px; font-weight: 750; letter-spacing: -.04em; line-height: 1;
+}
+.motion-root .m-prog-big.up { color: #A4F06B; }
+.motion-root .m-prog-big.down { color: #FF8A80; }
+.motion-root .m-prog-big small { font-size: 16px; font-weight: 600; letter-spacing: -.01em; color: #F4FFF8; }
+.motion-root .m-prog-line { margin-top: 10px; font-size: 13px; color: #F4FFF8; }
+.motion-root .m-prog-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid #2B5E56; font-size: 13px;
+}
+.motion-root .m-prog-head b { font-size: 14.5px; font-weight: 700; }
+.motion-root .m-prog-head > span { color: #BCDCD1; font-size: 12px; }
+.motion-root .m-prog-back {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 6px;
+  border-radius: 999px; border: 1px solid #2B5E56; background: #0D4F48; color: #F4FFF8;
+  font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.motion-root .m-prog-sub { margin-top: 4px; font-size: 12px; color: #BCDCD1; }
+.motion-root .m-prog-key { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #BCDCD1; }
+.motion-root .m-prog-key span { display: inline-flex; align-items: center; gap: 6px; }
+.motion-root .m-prog-key span::before { content: ''; width: 14px; height: 3px; border-radius: 2px; background: var(--c); }
+.motion-root .m-prog-chart { margin: 8px -4px 0; }
+.motion-root .m-prog-scroll { overflow-x: auto; overflow-y: hidden; }
+.motion-root .m-prog-chart svg { display: block; cursor: pointer; }
+.motion-root .m-prog-y, .motion-root .m-prog-x { font-size: 10px; fill: #BCDCD1; font-family: var(--mono); }
+.motion-root .m-prog-base { font-size: 11px; font-weight: 600; fill: #BCDCD1; }
+.motion-root .m-prog-best { font-size: 11px; font-weight: 700; fill: #0D4F48; }
+.motion-root .m-prog-seg { animation: m-prog-in .5s cubic-bezier(.33, 1, .68, 1) both; }
+@keyframes m-prog-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .motion-root .m-prog-seg { animation: none; } }
+.motion-root .m-prog-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  margin-top: 10px; padding-top: 12px; border-top: 1px solid #2B5E56; font-size: 13px;
+}
+.motion-root .m-prog-row b { font-weight: 700; }
+.motion-root .m-prog-row span { color: #BCDCD1; font-size: 12px; }
+.motion-root .m-prog-callout {
+  margin-top: 12px; padding: 12px 14px; border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 13%, #0B3F39);
+}
+.motion-root .m-prog-callout b { display: flex; align-items: center; gap: 6px; color: var(--c); font-size: 13.5px; font-weight: 700; }
+.motion-root .m-prog-callout p { margin-top: 4px; font-size: 12.5px; line-height: 1.45; color: #F4FFF8; }

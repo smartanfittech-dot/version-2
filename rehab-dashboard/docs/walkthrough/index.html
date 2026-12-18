@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smartan Rehab — walkthrough script</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+
+  :root {
+    --ink: #0f172a;
+    --muted: #64748b;
+    --green: #047857;
+    --green-soft: #ecfdf5;
+    --line: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    font-size: 10.5pt;
+    line-height: 1.55;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- cover ---------- */
+  .cover {
+    height: 245mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    page-break-after: always;
+  }
+  .cover .mark {
+    font-size: 9pt;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--green);
+    font-weight: 700;
+  }
+  .cover h1 {
+    font-size: 30pt;
+    line-height: 1.1;
+    margin: 10mm 0 4mm;
+    letter-spacing: -.02em;
+  }
+  .cover h1 span { color: var(--green); }
+  .cover .sub { font-size: 12pt; color: var(--muted); max-width: 120mm; }
+  .cover .meta {
+    margin-top: 14mm;
+    padding-top: 6mm;
+    border-top: 1px solid var(--line);
+    font-size: 9.5pt;
+    color: var(--muted);
+  }
+  .cover .meta b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- contents ---------- */
+  .toc { page-break-after: always; }
+  .toc h2 { font-size: 15pt; margin: 0 0 6mm; }
+  .toc ol { margin: 0; padding-left: 6mm; }
+  .toc li { margin-bottom: 2.5mm; }
+  .toc .t { color: var(--muted); font-size: 9pt; margin-left: 2mm; }
+
+  /* ---------- scenes ---------- */
+  .scene { page-break-before: always; }
+  .scene:first-of-type { page-break-before: avoid; }
+
+  .scene-head {
+    display: flex;
+    align-items: baseline;
+    gap: 4mm;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 2.5mm;
+    margin-bottom: 4mm;
+  }
+  .num {
+    font-size: 20pt;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+  .scene-head h2 { font-size: 15pt; margin: 0; flex: 1; letter-spacing: -.01em; }
+  .stamp { font-size: 9pt; color: var(--muted); white-space: nowrap; }
+
+  .screen {
+    font-size: 9pt;
+    color: var(--muted);
+    margin: 0 0 3mm;
+  }
+  .screen b { color: var(--ink); }
+
+  .block { margin-bottom: 4mm; }
+  .tag {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: .1em;
+    padding: 1mm 2.5mm;
+    border-radius: 2mm;
+    margin-bottom: 1.5mm;
+  }
+  .tag.do { background: #f1f5f9; color: #475569; }
+  .tag.say { background: var(--green-soft); color: var(--green); }
+
+  .do-text { font-size: 10pt; color: #334155; }
+
+  .say-text {
+    border-left: 3px solid var(--green);
+    padding: 1mm 0 1mm 4mm;
+    margin: 0;
+  }
+  .say-text p { margin: 0 0 2.5mm; }
+  .say-text p:last-child { margin-bottom: 0; }
+  .say-text strong { font-weight: 700; }
+
+  figure {
+    margin: 5mm 0 0;
+    page-break-inside: avoid;
+  }
+  figure img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 2mm;
+  }
+  figcaption {
+    font-size: 8.5pt;
+    color: var(--muted);
+    margin-top: 1.5mm;
+    text-align: center;
+  }
+  .pair { display: flex; gap: 4mm; page-break-inside: avoid; }
+  .pair figure { flex: 1; min-width: 0; margin-top: 5mm; }
+
+  /* ---------- notes ---------- */
+  .notes { page-break-before: always; }
+  .notes h2 {
+    font-size: 15pt;
+    margin: 0 0 4mm;
+    border-bottom: 2px solid var(--green);
+    padding-bottom: 2.5mm;
+  }
+  .note {
+    margin-bottom: 4mm;
+    page-break-inside: avoid;
+  }
+  .note h3 { font-size: 10.5pt; margin: 0 0 1mm; }
+  .note p { margin: 0; color: #334155; }
+  .callout {
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    border-radius: 2mm;
+    padding: 4mm;
+    margin-top: 6mm;
+  }
+  .callout h3 { margin: 0 0 1.5mm; font-size: 10.5pt; color: var(--green); }
+  .callout p { margin: 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="mark">Smartan FitTech</div>
+  <h1>Smartan Rehab<br><span>walkthrough script</span></h1>
+  <p class="sub">
+    A presenter's script for the full product tour — sign-in through adherence — with
+    the click path and the narration for every screen.
+  </p>
+  <div class="meta">
+    <b>Run time</b> ~8 minutes &nbsp;·&nbsp;
+    <b>Scenes</b> 10 &nbsp;·&nbsp;
+    <b>Audience</b> clinicians, clinic owners, partners<br>
+    <b>Short cut</b> scenes 6–8 only (~2 minutes) — the list, the deviation, the replay
+  </div>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>Sign in — two doors into the same product <span class="t">0:20</span></li>
+    <li>Doctor dashboard — the state of the estate <span class="t">1:00</span></li>
+    <li>Physiotherapists — the team <span class="t">1:50</span></li>
+    <li>Patients, and the patient detail drawer <span class="t">2:40</span></li>
+    <li>Program Planner — prescribing the work <span class="t">3:40</span></li>
+    <li>Session Analysis — planned against performed <span class="t">4:40</span></li>
+    <li>Session detail — where the gap came from <span class="t">5:30</span></li>
+    <li>Motion Replay — the biomechanics <span class="t">6:20</span></li>
+    <li>Adherence — will they finish the program? <span class="t">7:20</span></li>
+    <li>Close <span class="t">7:50</span></li>
+  </ol>
+
+  <div class="callout">
+    <h3>Opening — 20 seconds</h3>
+    <p>
+      Smartan Rehab is a clinical portal for physiotherapy. It connects three things that
+      usually live apart: the program a clinician prescribes, the movement a patient
+      actually performs, and the biomechanics of how well they performed it. Everything
+      you'll see today runs on real captured motion — the avatar isn't an illustration,
+      it's the patient's own recorded movement played back.
+    </p>
+  </div>
+</section>
+
+<!-- 1 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">1</span>
+    <h2>Sign in — two doors into the same product</h2>
+    <span class="stamp">0:20</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Sign-in page</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Land on the Doctor tab. Point at the tab pair, then switch to Physiotherapist and back. Sign in as Doctor.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>There are two roles, and the sign-in page is the first place you see it.</p>
+      <p>A <strong>doctor</strong> oversees clinics — they refer patients in, they see across every clinic they own, and they manage the physios who work them. "Recovery. Guided. Measured."</p>
+      <p>A <strong>physiotherapist</strong> works one caseload — their own patients, their own programs, their own sessions. "Empowering physios to deliver better recovery."</p>
+      <p>Same product, two levels of scope. Every screen after this respects that: the doctor sees the whole estate, the physio sees their patients. Test credentials are on the card here, so you can follow along.</p>
+    </blockquote>
+  </div>
+
+  <div class="pair">
+    <figure>
+      <img src="01-signin-physio.png" alt="Physiotherapist sign-in">
+      <figcaption>Physiotherapist sign-in</figcaption>
+    </figure>
+    <figure>
+      <img src="02-signin-doctor.png" alt="Doctor sign-in">
+      <figcaption>Doctor sign-in — same form, different framing</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">2</span>
+    <h2>Doctor dashboard — the state of the estate</h2>
+    <span class="stamp">1:00</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Doctor dashboard</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Let the tiles land. Sweep across the top row, then the bottom row, then drop to the two panels.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>This is the doctor's morning view — six numbers that answer "what needs me today?"</p>
+      <p>Top row is scale: three clinics, a hundred and one patients, thirteen active physiotherapists.</p>
+      <p>Bottom row is today: twenty-eight sessions scheduled, five referrals still waiting for a physio to accept, and adherence running at seventy-six percent. Those two — pending referrals and adherence — are the ones that actually prompt action.</p>
+      <p>Underneath, the same story two ways. <strong>Per-clinic overview</strong> ranks the clinics — Smartan Ortho at eighty-two percent, Northside at sixty-eight, and that gap is a staffing conversation. <strong>Sessions overview</strong> is the last seven days of volume, so you can see whether the clinic is trending up or coasting.</p>
+      <p>Notice the clinic filter at the top right. It follows you through the whole app — pick one clinic here and every screen scopes to it.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="03-dashboard.png" alt="Doctor dashboard">
+    <figcaption>Doctor dashboard — scale on top, today underneath, trend below</figcaption>
+  </figure>
+</section>
+
+<!-- 3 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">3</span>
+    <h2>Physiotherapists — the team</h2>
+    <span class="stamp">1:50</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Physiotherapists</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Scan the table top to bottom. Rest on Rohit Menon, then Lokesh, then Sneha Balan. Hover the Invite button without clicking.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>The doctor's team. One row per physiotherapist, with the two numbers that matter: how many patients they're carrying, and how well those patients are adhering.</p>
+      <p>Read it as a workload map. Meera carries fourteen patients at eighty-eight percent adherence — that's a physio performing well at capacity. Rohit carries seven at sixty-four percent and is flagged <strong>At risk</strong>, which is a prompt to look at his caseload, not a judgement of him.</p>
+      <p>The status column also carries lifecycle. Lokesh is <strong>Invited</strong> — he's been sent an invitation but hasn't signed in yet, so his caseload is zero. Sneha is <strong>Inactive</strong>. You invite a new physiotherapist from the button top right, and they appear here as Invited until they accept.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="04-physiotherapists.png" alt="Physiotherapists">
+    <figcaption>Physiotherapists — caseload against adherence, plus invitation lifecycle</figcaption>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">4</span>
+    <h2>Patients, and the patient detail drawer</h2>
+    <span class="stamp">2:40</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Patients → click <b>Anita Rao</b></p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Show the table first. Then click Anita Rao and let the drawer slide in. Scroll the drawer slowly through Progress Story → KPIs → ROM.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>Every patient the doctor has referred, with their condition, their assigned physiotherapist, and their program. A physiotherapist signing in sees this same screen filtered to their own caseload.</p>
+      <p>Click a patient and you get the clinical picture.</p>
+      <p><strong>Progress story</strong> first, because it's the question a patient actually asks: am I getting better? Compared to thirty days ago, Anita is doing eighteen percent more sessions, her form score is up forty percent, and her consistency is up thirty-five. Three numbers, one answer.</p>
+      <p>Below that, the indicators behind those numbers. <strong>Form score trend</strong> and <strong>rep quality consistency</strong> — is she moving well, and is she moving well <em>repeatably</em>, which is the one that predicts re-injury. <strong>Session volume</strong> by week. <strong>Treatment focus</strong> shows where the work is going: seventy-two percent knee, twenty-eight percent hip.</p>
+      <p>And then the outcome a surgeon actually signs off on — <strong>ROM improvements</strong>. Knee range of motion up forty-three percent from baseline. That's the number that ends a rehab program.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="05-patient-detail.png" alt="Patient detail drawer">
+    <figcaption>Patient detail — progress story, KPIs, and ROM gains against baseline</figcaption>
+  </figure>
+</section>
+
+<!-- 5 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">5</span>
+    <h2>Program Planner — prescribing the work</h2>
+    <span class="stamp">3:40</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Program Planner</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Pick Anita Rao in the left column. Drag <b>Straight Leg Raise</b> onto Monday. Click the pencil on a scheduled card to show sets/reps/load. Click through to the Templates tab, then back.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>This is where a program gets built, and it's deliberately a calendar rather than a form.</p>
+      <p>Pick a patient on the left — note their level, beginner or intermediate, which is a guard-rail on what you should be prescribing. In the middle is the exercise library, searchable and filtered by body region, each with a demonstration image so you're picking the movement, not a name in a list.</p>
+      <p>Then you drag onto the week. Straight Leg Raise on Monday, Terminal Knee Extension on Tuesday. Each card carries the actual prescription — three sets of twelve — and you edit that inline.</p>
+      <p>The <strong>Templates</strong> tab is the shortcut. Instead of building an ACL protocol from scratch every time, you apply a published template and adjust it for the patient.</p>
+      <p>Whatever you schedule here becomes the <em>planned</em> half of everything that follows.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="06-program-planner.png" alt="Program Schedule Planner">
+    <figcaption>Program Planner — patient, exercise library, and the week you drag onto</figcaption>
+  </figure>
+</section>
+
+<!-- 6 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">6</span>
+    <h2>Session Analysis — planned against performed</h2>
+    <span class="stamp">4:40</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Session Analysis (list)</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Let the table land. Point at the three counters, then the filter bar, then read across one row.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>Session Analysis is the audit view, and it exists to answer one question at a glance: <strong>did what we prescribed actually happen?</strong></p>
+      <p>Three counters up top — total sessions today, how many went as planned, and how many deviated. Three sessions today, three with deviations.</p>
+      <p>The filter bar is how you navigate it: clinic, the date with arrows and a Today button, program, and physiotherapist. A physio sees this without the clinic and physio filters, because that scoping is already implied.</p>
+      <p>Now read a row. Anita Rao, nine in the morning, ACL Rehab Phase 2. <strong>Planned: Very High</strong> — that's the prescribed load. <strong>Executed: Low</strong> — that's what the capture actually recorded. Zero of five exercises completed. And the lightning bolt flags a load deviation.</p>
+      <p>That gap between the red pill and the blue pill is the entire product in one column.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="07-sessions-list.png" alt="Session Analysis list">
+    <figcaption>Session Analysis — planned against executed, with the deviation flagged</figcaption>
+  </figure>
+</section>
+
+<!-- 7 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">7</span>
+    <h2>Session detail — where the gap came from</h2>
+    <span class="stamp">5:30</span>
+  </div>
+  <p class="screen"><b>Screen</b> — click Divya Menon's row → Session Details drawer</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Open the drawer. Walk the three cards left to right, then scroll to the exercise list, then to feedback. Rest on the <b>motion</b> tag.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>Click any row and you get the breakdown.</p>
+      <p><strong>Load comparison</strong> — ninety-two reps prescribed, two performed. Ninety-eight percent under. <strong>Exercises</strong> — nothing completed, two percent of the planned work done. <strong>Session timing</strong> — started at eleven-thirty, still in progress.</p>
+      <p>Then exercise by exercise, so the deviation has an address. KB Swings: three sets of twelve prescribed, two reps recorded. Bird Dog and Glute Bridge: nothing at all. Now you know <em>which</em> exercise the patient stopped at, which is a very different conversation from "the session went badly."</p>
+      <p>Look at the green <strong>motion</strong> tag on KB Swings. That means there's captured movement for it — and that's the door into the replay. Session feedback sits below, and <strong>View Motion</strong> at the bottom right.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="08-session-detail.png" alt="Session details drawer">
+    <figcaption>Session details — the deviation broken down to the exercise that caused it</figcaption>
+  </figure>
+</section>
+
+<!-- 8 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">8</span>
+    <h2>Motion Replay — the biomechanics</h2>
+    <span class="stamp">6:20</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Motion Replay modal &nbsp;·&nbsp; <b>the strongest ten seconds of the demo</b></p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Open it. Let it play at 0.25×. Point at the heat colours. Then walk the right rail: Form Analysis → Kinematics summary → tap rep <b>R2</b> → switch to <b>Advanced</b>.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>This is the part nobody else has.</p>
+      <p>Two synchronised viewports — front and side — playing the patient's own captured skeleton on an avatar. It defaults to quarter speed, because at full speed you can't see a fault. Both views share one playback bar, so front and side never drift apart.</p>
+      <p>The colour on the body is the <strong>form heatmap</strong>, and it's live per frame. Green means that joint was checked this frame and was fine. Orange is caution. Red is a violation. Watch the spine go green while the elbows flare orange — you are literally watching where the movement broke down, on the body, as it happens. The legend bottom-left decodes it.</p>
+      <p>On the right, the analysis. <strong>Form score, fifty-seven out of a hundred</strong>, with the failing checks named — elbow over-bent, spine leaning forward — and how many frames each one persisted for.</p>
+      <p>Under <strong>Kinematics</strong>, the same set told three ways. <strong>Form</strong>: bad pose, zero of two reps clean. <strong>Range of motion</strong>: thirty-two degrees average on the elbow, flagged uneven — the right side is moving through more range than the left, which is an asymmetry you'd want to correct before loading further. <strong>Tempo</strong>: half a second per rep, steady and controlled.</p>
+      <p>Every rep is clickable. Tap R2 and both viewports jump to that rep and loop it, so you can show a patient exactly the repetition that went wrong.</p>
+      <p>And the <strong>Advanced</strong> tab, for the clinician who wants the raw signal: joint angle, velocity and acceleration traces with the reps banded and a live playhead, left-versus-right comparison, a consistency envelope across reps, and live joint-range bars that track the playback.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="09-motion-replay.png" alt="Motion Replay">
+    <figcaption>Motion Replay — form heatmap on the body, kinematics on the right, every rep clickable</figcaption>
+  </figure>
+</section>
+
+<!-- 9 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">9</span>
+    <h2>Adherence — will they finish the program?</h2>
+    <span class="stamp">7:20</span>
+  </div>
+  <p class="screen"><b>Screen</b> — Adherence</p>
+
+  <div class="block">
+    <span class="tag do">DO</span>
+    <div class="do-text">Show the three tiles, then the table. Rest on Suresh Babu.</div>
+  </div>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>The last piece, and the one that decides outcomes more than anything else: did the patient turn up.</p>
+      <p>Seventy-seven percent overall, eighty-nine sessions completed out of a hundred and sixteen assigned, two patients below the seventy percent line.</p>
+      <p>Per patient, the number that predicts the outcome is the <strong>streak</strong>. Anita is at ninety-two percent with a nine-day streak — she's going to finish her program. Suresh is at fifty percent with a streak of zero, which means he's not slipping, he's stopped. That's a phone call today, not a review at his next appointment.</p>
+    </blockquote>
+  </div>
+
+  <figure>
+    <img src="10-adherence.png" alt="Adherence">
+    <figcaption>Adherence — the streak column is the outcome predictor</figcaption>
+  </figure>
+</section>
+
+<!-- 10 -->
+<section class="scene">
+  <div class="scene-head">
+    <span class="num">10</span>
+    <h2>Close</h2>
+    <span class="stamp">7:50</span>
+  </div>
+  <p class="screen"><b>Do</b> — Return to the doctor dashboard.</p>
+
+  <div class="block">
+    <span class="tag say">SAY</span>
+    <blockquote class="say-text">
+      <p>So the loop closes: a doctor refers a patient and assigns a physiotherapist. A physiotherapist builds a program on the planner. The patient performs it, and the capture records it. Session Analysis shows prescribed against performed; Motion Replay shows the biomechanics of <em>how</em> it was performed; Adherence shows whether it's being sustained. And the patient's ROM gains are the proof at the end of it.</p>
+      <p>Everything else in the sidebar supports that loop — My Clinics for the estate, Exercise Library and Program Templates for the content, Support Tickets and Settings for running it.</p>
+    </blockquote>
+  </div>
+</section>
+
+<section class="notes">
+  <h2>Presenter notes</h2>
+
+  <div class="note">
+    <h3>Where the numbers come from</h3>
+    <p>The motion replay is genuine end to end — real captured pose data, real form analysis from the pipeline, reps segmented from the movement itself. The roster figures (clinic totals, caseloads, adherence percentages) are demo data. If asked, say so plainly; it's a stronger position than being caught.</p>
+  </div>
+
+  <div class="note">
+    <h3>Why every session shows a deviation</h3>
+    <p>The demo clips are about a second of movement each, held against a realistic prescription of three sets of twelve. A real session's capture would run the full set. Don't apologise for it — it makes the deviation column do its job on camera.</p>
+  </div>
+
+  <div class="note">
+    <h3>The single strongest ten seconds</h3>
+    <p>The heatmap changing colour during playback. If you only get one moment of attention, spend it there.</p>
+  </div>
+
+  <div class="note">
+    <h3>If a clinician asks "can I trust the numbers?"</h3>
+    <p>Everything in the replay is derived from the clip itself: angles from the posed skeleton, reps from the joint that moves most, form from the pipeline's own per-frame posture checks. Nothing on that screen is estimated.</p>
+  </div>
+
+  <div class="callout">
+    <h3>Shortest version — 2 minutes</h3>
+    <p>Scenes 6, 7 and 8 only: the list, the deviation, the replay. That's the product.</p>
+  </div>
+</section>
+
+</body>
+</html>

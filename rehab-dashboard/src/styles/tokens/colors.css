@@ -1,0 +1,88 @@
+/**
+ * Smartan Rehab - Brand Color Tokens
+ *
+ * Shared brand colors across all surfaces (Doctor, Physio, Patient)
+ * These colors define the Smartan brand identity.
+ */
+
+:root {
+  /* Primary Brand Colors */
+  --brand-deep-teal: #265047;
+  --brand-mint: #a4feb7;
+  --brand-silver: #d9d9d9;
+  --brand-ink: #0e1f1a;
+  --brand-white: #ffffff;
+
+  /* Semantic Color Mapping */
+  --color-primary: var(--brand-deep-teal);
+  --color-primary-hover: #1e3f37;
+  --color-primary-light: #2f6156;
+  --color-primary-dark: #1a342d;
+
+  --color-accent: var(--brand-mint);
+  --color-accent-hover: #8eed9f;
+  --color-accent-light: #c4ffd0;
+  --color-accent-dark: #7be68d;
+
+  /* Neutral Colors */
+  --color-background: var(--brand-white);
+  --color-background-dark: var(--brand-ink);
+  --color-surface: #f5f7f6;
+  --color-surface-elevated: var(--brand-white);
+
+  --color-border: var(--brand-silver);
+  --color-border-light: #e8e8e8;
+  --color-border-dark: #a0a0a0;
+
+  /* Text Colors */
+  --color-text-primary: var(--brand-deep-teal);
+  --color-text-secondary: #4a6961;
+  --color-text-muted: #7a8f88;
+  --color-text-inverse: var(--brand-white);
+  --color-text-on-dark: var(--brand-white);
+
+  /* Status Colors */
+  --color-success: #2ecc71;
+  --color-success-light: #d5f5e3;
+  --color-warning: #f39c12;
+  --color-warning-light: #fdebd0;
+  --color-error: #e74c3c;
+  --color-error-light: #fadbd8;
+  --color-info: #3498db;
+  --color-info-light: #d6eaf8;
+
+  /* Pain/Alert Levels (for patient feedback) */
+  --color-pain-none: var(--color-success);
+  --color-pain-low: #f1c40f;
+  --color-pain-medium: var(--color-warning);
+  --color-pain-high: var(--color-error);
+
+  /* Adherence/Progress Colors */
+  --color-on-track: var(--brand-mint);
+  --color-at-risk: #ffc107;
+  --color-discharged: #9e9e9e;
+  --color-new: #2196f3;
+  --color-in-progress: var(--brand-mint);
+  --color-completed: var(--color-success);
+
+  /* Shadow Colors */
+  --shadow-sm: 0 1px 2px 0 rgba(38, 80, 71, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(38, 80, 71, 0.1), 0 2px 4px -1px rgba(38, 80, 71, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(38, 80, 71, 0.1), 0 4px 6px -2px rgba(38, 80, 71, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(38, 80, 71, 0.1), 0 10px 10px -5px rgba(38, 80, 71, 0.04);
+}
+
+/* Dark Mode (for patient app or optional dark theme) */
+[data-theme="dark"] {
+  --color-background: var(--brand-ink);
+  --color-surface: #1a2f2a;
+  --color-surface-elevated: #233d37;
+
+  --color-text-primary: var(--brand-white);
+  --color-text-secondary: #c4d4cf;
+  --color-text-muted: #8fa8a0;
+
+  --color-border: #2f4a44;
+  --color-border-light: #273d38;
+  --color-border-dark: #3f5f57;
+}

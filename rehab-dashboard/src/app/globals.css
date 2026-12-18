@@ -1,0 +1,387 @@
+/**
+ * Smartan Rehab - Global Styles
+ *
+ * Imports design tokens and defines global styles
+ */
+
+/* Poppins is loaded and self-hosted by next/font in src/app/layout.tsx. */
+
+/* Tailwind CSS v4 - Import Tailwind */
+@import "tailwindcss";
+
+/* Import Design Tokens */
+@import '../styles/tokens/colors.css';
+@import '../styles/tokens/typography.css';
+@import '../styles/tokens/spacing.css';
+@import '../styles/tokens/breakpoints.css';
+
+/*
+ * Smartan Rehab wireflow palette (docs: "Wireflow & Design System v1.0").
+ * Declared as Tailwind theme colours, so every screen uses the same names:
+ * bg-sr-sidebar, text-sr-muted, border-sr-line, bg-sr-primary and so on.
+ */
+@theme {
+  --color-sr-sidebar: #0F2B27;
+  --color-sr-sidebar-active: #1E4A43;
+  --color-sr-sidebar-card: #173B35;
+  --color-sr-sidebar-text: #D6E4E0;
+  --color-sr-sidebar-label: #7FA39B;
+  --color-sr-page: #EEF2F1;
+  --color-sr-shelf: #F7F9F8;
+  --color-sr-line: #E3E8E6;
+  --color-sr-control: #D5DCDA;
+  --color-sr-ink: #1A1F1E;
+  --color-sr-body: #3F4745;
+  --color-sr-muted: #6B7572;
+  --color-sr-primary: #10806C;
+  --color-sr-primary-hover: #0B6B5A;
+  --color-sr-primary-soft: #E3F3EF;
+  --color-sr-today: #E6F3EF;
+  --color-sr-dark: #0F2B27;
+
+  /* Status pills: fill / text. */
+  --color-sr-red-soft: #FDECEC;
+  --color-sr-red: #C8372D;
+  --color-sr-purple-soft: #F1EAFD;
+  --color-sr-purple: #6D3FD1;
+  --color-sr-amber-soft: #FDF1E3;
+  --color-sr-amber: #B8660B;
+  --color-sr-green-soft: #E6F6EC;
+  --color-sr-green: #1D8A4A;
+  --color-sr-blue-soft: #E7F0FB;
+  --color-sr-blue: #2A6FBF;
+  --color-sr-grey-soft: #EEF0EF;
+
+  --font-sr: var(--font-inter), 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* These element defaults must sit in @layer base: Tailwind v4 puts its
+   utilities in a cascade layer, and any UNLAYERED rule here would beat
+   every utility class (h1 sizes overriding text-2xl, the button reset
+   killing bg-*, and so on) regardless of specificity. */
+@layer base {
+  /* Date/time fields and dropdowns sit on white everywhere in the dashboard.
+     On a computer set to dark mode the page's `color-scheme: dark`
+     (tokens.css) makes the browser draw their native UI - date picker icons,
+     and a <select>'s own dropdown list - in its dark style: white-on-white
+     icons, and a near-black options list the wireflow never designed for.
+     Keep these native controls in their light style; a field that is
+     deliberately dark can still opt back out with its own color-scheme. */
+  input[type='date'],
+  input[type='time'],
+  input[type='datetime-local'],
+  input[type='month'],
+  input[type='week'],
+  select {
+    color-scheme: light;
+  }
+
+  /* Global Reset and Base Styles */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    min-height: 100vh;
+  }
+
+  /* Headings */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: var(--spacing-4);
+  }
+
+  h1 {
+    font-family: var(--font-headline);
+    font-size: var(--font-size-5xl);
+  }
+
+  h2 {
+    font-family: var(--font-headline);
+    font-size: var(--font-size-3xl);
+  }
+
+  h3 {
+    font-size: var(--font-size-2xl);
+  }
+
+  h4 {
+    font-size: var(--font-size-xl);
+  }
+
+  h5 {
+    font-size: var(--font-size-lg);
+  }
+
+  h6 {
+    font-size: var(--font-size-base);
+  }
+
+  /* Paragraphs */
+  p {
+    margin-bottom: var(--spacing-4);
+  }
+
+  /* Links */
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  /* Lists */
+  ul, ol {
+    margin-left: var(--spacing-6);
+    margin-bottom: var(--spacing-4);
+  }
+
+  /* Images */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Buttons */
+  button {
+    font-family: var(--font-body);
+    cursor: pointer;
+    border: none;
+    background: none;
+    padding: 0;
+  }
+
+  /* Form Elements */
+  input,
+  textarea,
+  select {
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+  }
+
+  /* Focus Styles */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar Styles (Webkit) */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-dark);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-primary-dark);
+  }
+
+}
+
+/* Utility Classes */
+.container {
+  max-width: var(--spacing-content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--spacing-container-padding);
+  padding-right: var(--spacing-container-padding);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Accessibility */
+.skip-to-content {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  padding: var(--spacing-2) var(--spacing-4);
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/*
+ * The rehab planner's horizontal week grid: a thin, light scrollbar rather
+ * than the heavy global one, so it reads as a track under the days instead of
+ * a bar across the page. Matches the org-admin workout planner.
+ */
+.week-grid {
+  scrollbar-width: thin;
+  scrollbar-color: #e5e7eb #f9fafb;
+}
+
+.week-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.week-grid::-webkit-scrollbar-track {
+  background: #f9fafb;
+  border-radius: 3px;
+}
+
+.week-grid::-webkit-scrollbar-thumb {
+  background: #e5e7eb;
+  border-radius: 3px;
+}
+
+.week-grid::-webkit-scrollbar-thumb:hover {
+  background: #d1d5db;
+}
+
+/*
+ * The dashboard's own base: Inter throughout, and none of the global element
+ * margins above - the wireflow's rows, cards and blocks are tight, and each
+ * component sets its own spacing. Scoped to `.sr-dash` so the sign-in, invite
+ * and join pages keep their current look. `:where()` keeps specificity at zero,
+ * so any utility class still wins.
+ */
+@layer base {
+  .sr-dash {
+    font-family: var(--font-sr);
+    color: var(--color-sr-ink);
+  }
+
+  .sr-dash :where(h1, h2, h3, h4, h5, h6, p, ul, ol) {
+    margin: 0;
+  }
+
+  .sr-dash :where(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--font-sr);
+    color: inherit;
+    font-size: inherit;
+  }
+
+  .sr-dash :where(button, input, select, textarea) {
+    font-family: var(--font-sr);
+  }
+
+  .sr-dash :where(a) {
+    color: inherit;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background-color: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+/*
+ * Firebase phone sign-in's invisible reCAPTCHA floats a badge over the page.
+ * Hidden; the Add patient form carries Google's notice in text instead.
+ */
+.grecaptcha-badge {
+  visibility: hidden;
+}
+
+/* The header bell's own "something just arrived" cue (NotificationBell.tsx) - a quick swing, not a loop. */
+@keyframes bell-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(9deg);
+  }
+  60% {
+    transform: rotate(-7deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+/*
+ * Loading skeletons (components/dashboard/skeletons.tsx) - a light band
+ * sweeping across the block, the same shimmer most apps use, so a slow
+ * Firestore read still reads as "working", not "stuck", while it loads.
+ */
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #e5e7eb;
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-shimmer::after {
+    animation: none;
+  }
+}

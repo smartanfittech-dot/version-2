@@ -1,0 +1,62 @@
+{
+  "name": "doctorapp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test \"src/**/*.test.mts\"",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "set-role": "node scripts/set-role.mjs",
+    "set-password": "node scripts/set-password.mjs",
+    "seed:users": "node scripts/seed-users.mjs",
+    "seed:firestore": "node scripts/seed-firestore.mjs",
+    "seed:phase1": "node scripts/seed-phase1-library.mjs",
+    "roles": "node scripts/list-roles.mjs",
+    "clear:seed": "node scripts/clear-seed-data.mjs",
+    "link-doctor": "node scripts/link-doctor.mjs",
+    "backfill:codes": "node scripts/backfill-physio-codes.mjs",
+    "upload:images": "node scripts/upload-workout-images.mjs",
+    "add:exercises": "node scripts/bulk-upload-exercises.mjs",
+    "add:legacy-exercises": "node scripts/add-exercises-to-rehab-workouts.mjs",
+    "build:hero": "node scripts/build-hero-banner.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^8.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@react-pdf/renderer": "^4.9.2",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.7.0",
+    "date-fns": "^3.6.0",
+    "fabric": "^5.5.2",
+    "firebase": "^12.18.0",
+    "firebase-admin": "^13.10.0",
+    "next": "16.2.12",
+    "qrcode-generator": "^2.0.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-player": "^2.16.1",
+    "server-only": "^0.0.1",
+    "three": "^0.185.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.4",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.12",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

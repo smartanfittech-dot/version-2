@@ -1,0 +1,231 @@
+rules_version = '2';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SHARED FILE. Deploying replaces every rule in the project, including the ones the
+// mobile app depends on.
+//
+// Server code uses the Admin SDK and ignores these rules. These rules protect:
+//   1. the mobile app's reads and writes
+//   2. the dashboard's live listeners (chat, notifications, patient summaries)
+// Everything not matched below is denied.
+// ─────────────────────────────────────────────────────────────────────────────
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ─────────────────────────────────────────────────────────────
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function uid() {
+      return request.auth.uid;
+    }
+
+    function isMember(ws) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/workspaces/$(ws)/members/$(uid()));
+    }
+
+    function careTeamRow(patientUid) {
+      return get(/databases/$(database)/documents/care_team/$(patientUid + '_' + uid()));
+    }
+
+    function isCareTeam(ws, patientUid) {
+      return signedIn()
+        && exists(/databases/$(database)/documents/care_team/$(patientUid + '_' + uid()))
+        && careTeamRow(patientUid).data.status == 'active'
+        && careTeamRow(patientUid).data.workspace_id == ws;
+    }
+
+    // Patient channels have the id `p_{patientUid}`, so access can be decided from
+    // the path alone. That keeps list queries on messages valid for doctors.
+    function canReadChannel(ws, channelId) {
+      return isMember(ws)
+        || (channelId.matches('^p_.+$') && isCareTeam(ws, channelId.replace('^p_', '')));
+    }
+
+    // ── APP-OWNED RULES ─────────────────────────────────────────────────────
+    // Placeholder rules for app-owned collections (development only)
+    // TODO: Replace with production rules from Firebase Console
+
+    match /users/{userId} {
+      allow read, write: if signedIn() && uid() == userId;
+
+      match /notifications/{notificationId} {
+        allow get: if signedIn() && uid() == userId;
+        allow list: if signedIn() && uid() == userId && request.query.limit <= 50;
+        allow write: if false; // Server-only writes via Admin SDK
+      }
+
+      match /channels/{channelId} {
+        // Users can read their own channels
+        allow get, list: if signedIn() && uid() == userId;
+        allow write: if false; // Server-only writes via Admin SDK
+
+        match /messages/{messageId} {
+          // Users can read messages in their own channels
+          allow get, list: if signedIn() && uid() == userId;
+          allow write: if false; // Server-only writes via Admin SDK
+        }
+      }
+
+      match /session_annotations/{annotationId} {
+        // Users can read their own session annotations
+        allow get, list: if signedIn() && uid() == userId;
+        allow write: if false; // Server-only writes via Admin SDK
+      }
+
+      match /patient_feedback/{feedbackId} {
+        // Users can read their own feedback
+        allow get, list: if signedIn() && uid() == userId;
+        // Patients can write their own feedback
+        allow create, update: if signedIn() && uid() == userId;
+      }
+    }
+
+    match /gym_sessions/{sessionId} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    match /rehab_programs/{programId} {
+      allow read: if signedIn();
+      allow write: if signedIn();
+    }
+
+    // ── New Feature Collections ─────────────────────────────────────────────
+
+    match /patient_metrics/{patientId} {
+      allow read: if signedIn(); // Care team can read
+      allow write: if false; // Server-only (Cloud Functions)
+    }
+
+    match /patient_programs/{programId} {
+      allow read: if signedIn(); // Care team can read
+      allow write: if false; // Server-only (created via server actions)
+    }
+
+    match /program_templates/{templateId} {
+      allow read: if signedIn(); // Any physio can read templates
+      allow write: if false; // Server-only
+    }
+
+    match /message_templates/{templateId} {
+      allow read: if signedIn(); // Any user can read templates
+      allow write: if false; // Server-only
+    }
+
+    match /planner_state/{physioId} {
+      allow read, write: if signedIn() && uid() == physioId; // Physio's own UI state
+    }
+
+    // ── Joining (used by the mobile app) ────────────────────────────────────
+
+    match /join_codes/{code} {
+      allow get: if signedIn();
+      allow list, write: if false;
+    }
+
+    function validJoinCode(d) {
+      let c = get(/databases/$(database)/documents/join_codes/$(d.code)).data;
+      return c.active == true
+        && c.physio_uid == d.physio_uid
+        && c.workspace_id == d.workspace_id;
+    }
+
+    match /join_requests/{id} {
+      allow get: if signedIn() && id.matches('^' + uid() + '_.+$');
+
+      allow create: if signedIn()
+        && request.resource.data.patient_uid == uid()
+        && id == uid() + '_' + request.resource.data.physio_uid
+        && request.resource.data.status == 2
+        && request.resource.data.code is string
+        && request.resource.data.patient_name is string
+        && request.resource.data.patient_name.size() <= 120
+        && request.resource.data.keys().hasOnly([
+             'patient_uid', 'physio_uid', 'workspace_id', 'code',
+             'patient_name', 'status', 'created_at'
+           ])
+        && validJoinCode(request.resource.data);
+
+      allow update: if signedIn()
+        && resource.data.patient_uid == uid()
+        && resource.data.status == -1
+        && request.resource.data.status == 2
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'created_at', 'code'])
+        && validJoinCode(request.resource.data);
+
+      allow list, delete: if false;
+    }
+
+    // ── Workspaces (dashboard live listeners, read only) ────────────────────
+
+    match /workspaces/{ws} {
+      allow get: if isMember(ws);
+      allow list, write: if false;
+
+      match /members/{memberUid} {
+        allow read: if isMember(ws);
+        allow write: if false;
+      }
+
+      match /patient_summaries/{patientUid} {
+        allow get: if isMember(ws) || isCareTeam(ws, patientUid);
+        allow list: if isMember(ws) && request.query.limit <= 100;
+        allow write: if false;
+      }
+
+      match /channels/{channelId} {
+        allow get: if canReadChannel(ws, channelId);
+        allow list: if isMember(ws) && request.query.limit <= 200;
+        allow write: if false;
+
+        match /messages/{messageId} {
+          allow get: if canReadChannel(ws, channelId);
+          allow list: if canReadChannel(ws, channelId) && request.query.limit <= 100;
+          allow write: if false;               // sent through server actions
+        }
+      }
+
+      // Libraries, templates, events, flags, pages and audit are served by the
+      // server only.
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+
+    // ── Per-user documents ──────────────────────────────────────────────────
+
+    match /notifications/{userUid}/items/{itemId} {
+      allow get: if signedIn() && userUid == uid();
+      allow list: if signedIn() && userUid == uid() && request.query.limit <= 50;
+      allow update: if signedIn() && userUid == uid()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read'])
+        && request.resource.data.read is bool;
+      allow create, delete: if false;
+    }
+
+    match /channel_reads/{userUid}/items/{key} {
+      allow read: if signedIn() && userUid == uid();
+      allow write: if false;                   // updated by a server action
+    }
+
+    // ── Doctors: their own care team rows, for the live inbox ───────────────
+
+    match /care_team/{id} {
+      allow get: if signedIn() && resource.data.doctor_uid == uid();
+      allow list: if signedIn()
+        && resource.data.doctor_uid == uid()
+        && request.query.limit <= 100;
+      allow write: if false;
+    }
+
+    // ── Everything else: server only ────────────────────────────────────────
+    // physios, doctors, patient_links, patient_invites, invitations,
+    // rehab_workouts (starter library) are read through the server.
+  }
+}

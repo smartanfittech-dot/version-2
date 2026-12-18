@@ -1,0 +1,198 @@
+/*
+ * Smartan Rehab - design tokens.
+ *
+ * The values here come from docs/DESIGN.md. Change them there first: the
+ * document is the source of truth, this file is its implementation.
+ *
+ * The neutrals carry a faint green tint rather than a warm brown or a plain
+ * grey. Colour beyond that is reserved for patient attention and errors - if a
+ * new surface needs a colour, it almost certainly needs a neutral instead.
+ */
+
+:root {
+  /* ---------- Base palette (light) ---------- */
+  --paper: #ffffff;      /* main content surface */
+  --shelf: #f5f6f4;      /* sidebar, table headers, secondary surfaces */
+  --ink: #2b302e;        /* primary text */
+  --graphite: #646b68;   /* secondary text, icons */
+  --hairline: #e6e8e6;   /* borders and dividers */
+  --mint: #0b6b5c;       /* the single brand accent */
+  --mint-contrast: #ffffff;
+
+  /* ---------- Status: patient attention and errors ONLY ---------- */
+  --high-text: #b42318;
+  --high-fill: #fdecea;
+  --medium-text: #a15c00;
+  --medium-fill: #fdf3e1;
+  --normal-text: #1f7a4d;
+  --normal-fill: #e8f5ee;
+
+  /* ---------- Interaction tints ---------- */
+  --hover: rgba(43, 48, 46, 0.05);
+  --pressed: rgba(43, 48, 46, 0.09);
+  --selected: rgba(11, 107, 92, 0.1);
+
+  /* ---------- Type ---------- */
+  /* Supplied by next/font in src/app/layout.tsx, so there is no CDN request. */
+  --font-ui: var(--font-plex-sans), -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-page-serif: Georgia, "IBM Plex Serif", serif;
+  --font-code: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-title: 34px;    --leading-title: 42px;
+  --text-section: 20px;  --leading-section: 28px;
+  --text-sub: 16px;      --leading-sub: 24px;
+  --text-body: 16px;     --leading-body: 26px;
+  --text-ui: 14px;       --leading-ui: 20px;
+  --text-small: 12px;    --leading-small: 16px;
+
+  /* ---------- Spacing: a 4px grid, nothing between the steps ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Corners: smaller controls get tighter radii ---------- */
+  --radius-input: 4px;
+  --radius-button: 6px;
+  --radius-overlay: 8px;
+
+  /*
+   * Elevation exists only for floating layers - menus, popovers, the command
+   * palette, dialogs. Nothing sitting ON the page has a shadow.
+   */
+  --shadow-overlay: 0 1px 2px rgba(43, 48, 46, 0.08), 0 8px 24px rgba(43, 48, 46, 0.12);
+
+  /* ---------- Shell ---------- */
+  --sidebar-width: 240px;
+  --sidebar-min: 200px;
+  --sidebar-max: 320px;
+  --topbar-height: 44px;
+  --panel-width: 380px;
+  --content-max: 960px;
+  --content-padding: 64px;
+
+  /* The attention rail: the product's one bold visual choice. */
+  --rail-width: 3px;
+
+  color-scheme: light;
+}
+
+/* ---------- Dark ---------- */
+:root[data-theme='dark'],
+:root:not([data-theme='light']) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #191a19;
+    --shelf: #202221;
+    --ink: #e4e7e5;
+    --graphite: #9aa19d;
+    --hairline: #2e3230;
+    --mint: #4fc1a9;
+    --mint-contrast: #10302b;
+
+    --high-text: #f97066;   --high-fill: #3a1d1b;
+    --medium-text: #f5b455; --medium-fill: #35291a;
+    --normal-text: #5cc98d; --normal-fill: #1b2e24;
+
+    --hover: rgba(228, 231, 229, 0.06);
+    --pressed: rgba(228, 231, 229, 0.1);
+    --selected: rgba(79, 193, 169, 0.14);
+
+    color-scheme: dark;
+  }
+}
+
+/* An explicit choice wins over the system setting, in both directions. */
+:root[data-theme='dark'] {
+  --paper: #191a19;
+  --shelf: #202221;
+  --ink: #e4e7e5;
+  --graphite: #9aa19d;
+  --hairline: #2e3230;
+  --mint: #4fc1a9;
+  --mint-contrast: #10302b;
+
+  --high-text: #f97066;   --high-fill: #3a1d1b;
+  --medium-text: #f5b455; --medium-fill: #35291a;
+  --normal-text: #5cc98d; --normal-fill: #1b2e24;
+
+  --hover: rgba(228, 231, 229, 0.06);
+  --pressed: rgba(228, 231, 229, 0.1);
+  --selected: rgba(79, 193, 169, 0.14);
+
+  color-scheme: dark;
+}
+
+/* ---------- Sidebar variants, chosen per user in Settings ---------- */
+[data-sidebar='deep'] {
+  --sidebar-bg: #10302b;
+  --sidebar-text: #d6e4e0;
+  --sidebar-active-bg: #1c4a42;
+  --sidebar-active-text: #ffffff;
+}
+
+[data-sidebar='light'],
+:root {
+  --sidebar-bg: var(--shelf);
+  --sidebar-text: var(--ink);
+  --sidebar-active-bg: var(--selected);
+  --sidebar-active-text: var(--ink);
+}
+
+/* ---------- Base ----------
+ *
+ * Applied to the version 2 shell, NOT to `body`. globals.css is imported after
+ * this file and sets body's font and background from version 1's tokens; more
+ * importantly, restyling body would change the /dashboard screens too, and
+ * those are meant to stay exactly as they are until they are replaced.
+ */
+.v2 {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Notion shows row controls on hover and focus, never permanently. */
+.v2 .row-actions { opacity: 0; transition: opacity 0.12s ease; }
+.v2 tr:hover .row-actions,
+.v2 li:hover .row-actions,
+.v2 .row-actions:focus-within { opacity: 1; }
+
+/* The attention rail: a 3px bar, and never colour alone - a badge goes with it. */
+.v2 .rail { border-left: var(--rail-width) solid transparent; }
+.v2 .rail-high { border-left-color: var(--high-text); }
+.v2 .rail-medium { border-left-color: var(--medium-text); }
+
+/* Sets, reps and percentages must line up in columns. */
+table,
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The rail does not animate. When a level changes while a list is open the row
+ * fades from the status fill once, over 1.2s - and not at all for people who
+ * asked for reduced motion.
+ */
+@keyframes attention-settle {
+  from { background-color: var(--high-fill); }
+  to   { background-color: transparent; }
+}
+
+.attention-changed {
+  animation: attention-settle 1.2s ease-out 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .attention-changed { animation: none; }
+}

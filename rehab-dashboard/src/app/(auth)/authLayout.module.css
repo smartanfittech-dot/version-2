@@ -1,0 +1,148 @@
+/*
+ * Branding panel sizing. The panel is exactly one screen tall, so on laptop
+ * screens (short once the browser's own bars are taken off) its content has to
+ * tighten or the trust badge rides up over the feature list. Defaults match a
+ * desktop monitor; the media queries step down by screen height, then width.
+ */
+
+.content {
+  height: 100%;
+  padding: clamp(1.75rem, 2.6vw, 2.75rem) clamp(1.75rem, 3vw, 3.25rem);
+}
+
+.headlineBlock {
+  margin-top: clamp(1.75rem, 4vh, 3.25rem);
+  max-width: 470px;
+}
+
+.eyebrow {
+  margin-bottom: 1.25rem;
+}
+
+.headline {
+  font-size: clamp(2.1rem, 2.9vw, 3.15rem);
+}
+
+.blurb {
+  font-size: clamp(0.85rem, 0.95vw, 1rem);
+  line-height: 1.65;
+}
+
+.features {
+  gap: clamp(1rem, 2vh, 1.4rem);
+  flex-shrink: 0;
+  /* Keeps clear space above the trust badge, which is pushed to the bottom. */
+  margin-bottom: 1.25rem;
+}
+
+.featureIcon {
+  width: 44px;
+  height: 44px;
+}
+
+.featureText {
+  max-width: 270px;
+}
+
+.featureDesc {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.trust {
+  margin-top: auto;
+  flex-shrink: 0;
+  padding: 0.8rem 1.15rem;
+}
+
+.heroImage {
+  height: min(56%, 580px);
+  max-width: 68%;
+}
+
+.formSide {
+  padding: clamp(2rem, 4vh, 3rem) clamp(1.5rem, 4vw, 4rem);
+}
+
+/* Typical laptop: 1366x768 or 1440x900 with the browser's bars taken off. */
+@media (max-height: 820px) {
+  .content {
+    padding: 1.5rem clamp(1.5rem, 2.6vw, 2.75rem);
+  }
+  .headlineBlock {
+    margin-top: 1.25rem;
+  }
+  .eyebrow {
+    margin-bottom: 0.9rem;
+  }
+  .headline {
+    font-size: clamp(1.8rem, 2.5vw, 2.6rem);
+  }
+  .features {
+    gap: 0.85rem;
+  }
+  .featureIcon {
+    width: 38px;
+    height: 38px;
+  }
+  .heroImage {
+    height: min(50%, 480px);
+  }
+}
+
+/* Short laptop screens: 1280x720, or 1366x768 with a bookmarks bar. */
+@media (max-height: 700px) {
+  .headline {
+    font-size: clamp(1.6rem, 2.2vw, 2.2rem);
+  }
+  .blurb {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  .features {
+    gap: 0.6rem;
+  }
+  /* The titles carry the message; the descriptions are what no longer fit. */
+  .featureDesc {
+    display: none;
+  }
+  .featureIcon {
+    width: 34px;
+    height: 34px;
+  }
+  .trust {
+    padding: 0.55rem 0.9rem;
+  }
+  .heroImage {
+    height: 46%;
+  }
+}
+
+/* Very short windows: keep the headline, features and badge only. */
+@media (max-height: 580px) {
+  .eyebrow,
+  .blurb {
+    display: none;
+  }
+}
+
+/* Narrow laptops: the panel is 47% of a smaller screen, so text and photo compete for width. */
+@media (max-width: 1280px) {
+  .headline {
+    font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  }
+  .featureText {
+    max-width: 230px;
+  }
+  .heroImage {
+    max-width: 60%;
+  }
+}
+
+/* The panel's curved edge bulges up to ~80px into the form side. With the
+   panel showing (lg, 1024px+) on a narrow screen, keep the form clear of it. */
+@media (min-width: 1024px) and (max-width: 1200px) {
+  .formSide {
+    padding-left: 96px;
+  }
+}
