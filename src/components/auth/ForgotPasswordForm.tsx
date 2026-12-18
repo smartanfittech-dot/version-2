@@ -22,7 +22,6 @@ const BORDER = '#e2eae7';
 const GREEN = '#1f9d5a';
 const BUTTON = '#0f4032';
 const BUTTON_HOVER = '#0a3225';
-
 const inputBase: React.CSSProperties = {
   width: '100%',
   padding: '0.85rem 1rem 0.85rem 2.9rem',
